@@ -7,5 +7,6 @@
   "test": "npm test",
   "build": "npm run cf:build",
   "smoke": null,
-  "preview": "http://127.0.0.1:8787"
+  "preview": "http://127.0.0.1:8787",
+  "pushDeploys": "off 2026-11-29"
 }
