@@ -17,5 +17,5 @@ Always:
 - Secrets are never in chat or commits. Never commit personal data or ID documents.
 - Online purchase stays off (`PURCHASE_ENABLED=false`) until the owner decides.
 - The shop (`/shop`, car-care products, owner 2026-11-17) is separate from insurance: it shows real product prices and takes orders on LINE with PromptPay. `PURCHASE_ENABLED` and `SHOW_PRICES` stay insurance-only. No gifts or discounts tied to buying insurance. Brief: `docs/tasks/shop-option1.md`.
-- Only Core pushes to `main`. Every push to `main` still starts a Cloudflare Workers Builds run that tries to deploy (the 11-26 to 11-29 runs all failed at the deploy step, but one could succeed), so push only with Nithi's yes. Releases go out through a candidate and his GO line. Other sessions work on a `design/*` or `copy/*` branch in their own worktree and ask Core to merge.
+- Only Core pushes to `main`. Pushing does not deploy (Workers Builds disabled 2026-11-29, `pushDeploys` in `release.config.json`); push only when Nithi asks. Releases go out only through a candidate and his GO line. Other sessions work on a `design/*` or `copy/*` branch in their own worktree and ask Core to merge.
 - Checks before pushing: `npx tsc --noEmit && npm test && npx next build`, plus the e2e scripts in `tests/e2e/README.md` that the change touches.
