@@ -4,8 +4,8 @@ Process: `D:\core-process\AGENTS.md`
 
 Code:  UNL
 Usually: —
-Local: 20261129-5c7885d-1 · http://127.0.0.1:8787
-Live:  20261129-5c7885d-1 · 2026-11-29
+Local: 20261129-8a7711d-1 · http://127.0.0.1:8787
+Live:  20261129-8a7711d-1 · 2026-11-29
 
 Nithi marks by number: `do: 3, 5 · later: 4 · drop: 2`. Only `do` is work.
 
@@ -34,7 +34,8 @@ Rows came from the old backlog in `docs/agents.md` (adopt 2026-11-18); its ID is
 | 57 | FB page profile vs site: intro says "ต่อพรบ.แบบออนไลน์ (รับได้ทันที)" while purchase is off; no unlimitinsure.com link; email `unlimit.adm@gmail.com` not `info@unlimitinsure.com`; LINE `lin.ee/9zVay6L`: confirm it is @unlimit.insure | live | | Nithi edits the page (Page settings) | open | |
 | 58 | FB voice: page posts use "นะคะ" and mascot อารีเกเตอร์; site and UNL#52 drafts use the neutral voice (no ครับ/ค่ะ). Pick one voice for posts | live | | Nithi decides; drafts follow | open | |
 | 59 | Production-look design pass on the public pages (Nithi 11-29 via CORE: "looks like a production version, and ready for marketing"): critique, design system, fixes, UX copy, accessibility; before/after screenshots | app | Real people/cars/places stay Nithi's photos (18/33/38); no insurer logos (21); no stack change; no new facts | Critique, system audit, UX copy in `docs/design-review/2026-11-29/`; before/after in `compare/`; built by Claude 11-29, local http://127.0.0.1:8787, not committed | done 11-29 | 20261129-5c7885d-1 |
-| 60 | Marketing set in the new site look (Nithi 11-29 "start the marketing set"; creative agent + Canva): refresh the 09-27 set in `design/marketing/` (Facebook cover 1640×624, LINE OA cover 1080×878, LINE rich menu 2500×1686, whose B button still links `/quote`) and the homepage share card `public/og-image.jpg` 1200×630 | live | Nithi's own photos only (18/33/38); no insurer logos (21); no prices, stats or claims promises; free Canva only; FB posts stay with UNL#52 | Approved by Nithi 11-29; files in `design/marketing/` (source in `src/`); `public/og-image.jpg` swapped. Nithi uploads the FB cover, LINE OA cover and rich menu (area B link → `/advisor`) · built by Claude 11-29 | built | |
+| 60 | Marketing set in the new site look (Nithi 11-29 "start the marketing set"; creative agent + Canva): refresh the 09-27 set in `design/marketing/` (Facebook cover 1640×624, LINE OA cover 1080×878, LINE rich menu 2500×1686, whose B button still links `/quote`) and the homepage share card `public/og-image.jpg` 1200×630 | live | Nithi's own photos only (18/33/38); no insurer logos (21); no prices, stats or claims promises; free Canva only; FB posts stay with UNL#52 | Approved by Nithi 11-29; files in `design/marketing/` (source in `src/`); `public/og-image.jpg` swapped. Nithi uploads the FB cover, LINE OA cover and rich menu (area B link → `/advisor`) · built by Claude 11-29 | done 11-29 | 20261129-8a7711d-1 |
+| 61 | Upload the UNL#60 LINE OA cover and rich menu (area B link → `/advisor`) in LINE OA Manager | live | | Waiting: Nithi has asked for access to the UNL LINE OA (11-29). Files and action table in `design/marketing/` | open | |
 Where: `mock` · `app` · `live`
 Status: `open` · `do` · `built` · `help` · `done` · `later` · `drop`. Date and builder: `done 11-17 · Claude`. Fit is advisory: `fit: Cursor`.
 Numbers are never reused. One line per row. At the start of a batch, `done` rows move to `DONE.md`.
