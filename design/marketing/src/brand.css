@@ -1,0 +1,34 @@
+/* UNL marketing set 2026-11-29 (UNL#60). Tokens copied from tailwind.config.ts and design/design-system.md "At a glance". */
+@import url("https://fonts.googleapis.com/css2?family=Allura&family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Prompt:wght@500;600;700&display=block");
+
+:root {
+  --brand-50: #EEF0FF;
+  --brand-100: #DDE1FF;
+  --brand-600: #1016D1;
+  --brand-700: #0D12A8;
+  --navy-100: #E6EAF3;
+  --navy-500: #4C5A7E;
+  --navy-900: #0B1330;
+  --canvas: #F7F8FC;
+  --wash: #F3F6FD;
+  --line-600: #06803B;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { overflow: hidden; background: #fff; }
+body { font-family: "IBM Plex Sans Thai", sans-serif; color: var(--navy-900); -webkit-font-smoothing: antialiased; }
+
+.display { font-family: "Prompt", sans-serif; font-weight: 600; line-height: 1.25; letter-spacing: 0; }
+.display .accent { color: var(--brand-600); }
+.script { font-family: "Allura", cursive; color: var(--brand-600); line-height: 0.9; font-weight: 400; }
+.muted { color: var(--navy-500); }
+
+.wordmark { display: flex; align-items: center; gap: 0.35em; font-family: "Prompt", sans-serif; font-weight: 600; color: var(--brand-600); line-height: 1.05; }
+.wordmark img { height: 2.3em; width: auto; }
+
+.btn { display: inline-flex; align-items: center; gap: 0.5em; border-radius: 12px; font-family: "IBM Plex Sans Thai", sans-serif; font-weight: 600; white-space: nowrap; }
+.btn svg { width: 1.15em; height: 1.15em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.btn-line { background: var(--line-600); color: #fff; }
+.btn-outline { background: #fff; color: var(--navy-900); border: 2px solid var(--navy-100); }
+
+.photo { position: absolute; background-size: cover; background-repeat: no-repeat; }
