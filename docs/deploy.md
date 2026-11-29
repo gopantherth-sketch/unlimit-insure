@@ -25,9 +25,9 @@ Settings in `release.config.json`: `target` `worker`, `workerName` `unlimit-insu
   - `release-candidates/`.
 - **Local preview caveat:** on `wrangler dev`, a server-action redirect fetches its page from `SITE_URL` (the live site), so admin pages break after a form submit locally. Production is fine. `e2e:shop` reloads the target; see `docs/progress.md`, 2026-11-18.
 
-### Workers Builds auto-deploy: off (Nithi, 2026-11-29)
+### Workers Builds auto-deploy: still on (as of 2026-11-29)
 
-Nithi turned it off in the dashboard on 2026-11-29. Pushing to `main` no longer deploys; the only way out is a candidate and his GO line (`scripts/deploy.mjs`).
+On 2026-11-29 Nithi changed a setting in the dashboard, but the next push (`55738af`) still started a build. Builds on `main` have failed at the deploy step since 2026-11-26 (Cloudflare's own `opennextjs-cloudflare deploy`), so the live site has only changed through `scripts/deploy.mjs`, but a later build could succeed and go live without a GO line. Until it is fully off, nobody pushes to `main` without Nithi's yes. To switch it off:
 
 Cloudflare dashboard → **Workers & Pages** → **unlimit-insure** → **Settings** → **Build** → Git repository `gopantherth-sketch/unlimit-insure` → **Disconnect** (or, under Branch control, turn off automatic production deployments for `main`).
 
@@ -74,7 +74,7 @@ Only when real products are imported and verified, the broker licence wording is
 
 ## Automatic deploys from GitHub (retired 2026-11-18)
 
-History only: releases go through **Release** above, and this auto-deploy was switched off on 2026-11-29. Before that, the Worker was connected to `gopantherth-sketch/unlimit-insure`. In the dashboard (Workers & Pages → unlimit-insure → Settings → Build) set:
+History only: releases go through **Release** above, and this auto-deploy is still to be switched off (see above). Before that, the Worker was connected to `gopantherth-sketch/unlimit-insure`. In the dashboard (Workers & Pages → unlimit-insure → Settings → Build) set:
 
 - Build command: `npx opennextjs-cloudflare build --dangerouslyUseUnsupportedNextVersion`
 - Deploy command: `npx opennextjs-cloudflare deploy`
