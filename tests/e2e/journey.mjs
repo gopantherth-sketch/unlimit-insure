@@ -14,7 +14,7 @@ const checkAdvisor = async (path) => {
 await p.goto(B + "/");
 const bar = p.getByRole("navigation", { name: "ติดต่อเรา" });
 if ((await bar.getByRole("link", { name: /โทรหาเรา/ }).getAttribute("href")) !== "tel:+66914445542") throw new Error("mobile bar tel link");
-if (!(await bar.getByRole("link", { name: /แอดไลน์/ }).getAttribute("href"))?.startsWith("https://line.me/R/ti/p/%40unlimit.insure")) throw new Error("mobile bar LINE link");
+if (!(await bar.getByRole("link", { name: /แอด LINE/ }).getAttribute("href"))?.startsWith("https://line.me/R/ti/p/%40unlimit.insure")) throw new Error("mobile bar LINE link");
 step("mobile contact bar: LINE + tel");
 const homeText = await p.locator("main").innerText();
 if (/890,000|850,000|930,000|ชั้น 1 ซ่อมศูนย์ Plus|อยู่ในความคุ้มครอง/.test(homeText)) throw new Error("mock plan data shown on home");

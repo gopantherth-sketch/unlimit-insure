@@ -6,7 +6,7 @@ import { PageHero } from "@/components/ui/PageHero";
 export function LegalDocument({ doc }: { doc: LegalDoc }) {
   return (
     <article aria-labelledby="legal-title" className="bg-canvas pb-16">
-      <PageHero id="legal-title" narrow eyebrow="Legal" title={doc.title}>
+      <PageHero id="legal-title" narrow title={doc.title}>
         <p className="mt-3 text-sm text-navy-400">ปรับปรุงล่าสุด {formatDate(doc.lastUpdated)}</p>
         {doc.status === "draft" && (
           <p className="mt-5 flex max-w-3xl items-start gap-2 rounded-2xl bg-warning-50 p-4 text-sm text-warning-700">

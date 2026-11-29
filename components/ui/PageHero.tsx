@@ -1,4 +1,5 @@
 import { cx } from "@/lib/cx";
+import { hasThai } from "@/lib/thai";
 
 interface Props {
   eyebrow?: React.ReactNode;
@@ -23,7 +24,7 @@ export function PageHero({ eyebrow, title, body, before, children, aside, narrow
       <div className={cx("container-page pb-8 pt-8 sm:pb-12 sm:pt-12", narrow && "max-w-4xl", !!aside && "grid gap-8 lg:grid-cols-[1.5fr_1fr] lg:items-center")}>
         <div>
           {before}
-          {eyebrow && <p className={cx("eyebrow", !!before && "mt-4")}>{eyebrow}</p>}
+          {eyebrow && <p className={cx("eyebrow", hasThai(eyebrow) && "eyebrow-th", !!before && "mt-4")}>{eyebrow}</p>}
           <h1 id={id} className="mt-3 text-[30px] font-bold leading-[1.2] text-navy-900 sm:text-[40px]">
             {title}
           </h1>

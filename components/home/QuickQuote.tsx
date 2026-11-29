@@ -69,7 +69,7 @@ export function QuickQuote({ ctaLabel, catalog }: { ctaLabel: string; catalog: V
               {active && <span aria-hidden className="absolute inset-x-0 top-0 h-1 rounded-t-xl bg-brand-600" />}
               <Icon aria-hidden className="h-5 w-5" strokeWidth={active ? 2 : 1.6} />
               {t.label}
-              {t.disabled && <span className="rounded-full bg-white px-1.5 py-0.5 text-[11px] font-medium text-navy-500">เร็ว ๆ นี้</span>}
+              {t.disabled && <span className="rounded-full bg-white px-1.5 py-0.5 text-xs font-medium text-navy-500">เร็ว ๆ นี้</span>}
             </button>
           );
         })}

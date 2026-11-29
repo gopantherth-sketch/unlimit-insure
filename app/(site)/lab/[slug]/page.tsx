@@ -63,7 +63,7 @@ export default async function LabArticlePage({ params }: { params: Params }) {
             Insurance Lab
           </Link>
         }
-        eyebrow="Insurance Lab"
+
         title={article.title}
         body={article.summary}
       >

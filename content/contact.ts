@@ -32,7 +32,7 @@ export const contact = {
   facebookUrl: "https://www.facebook.com/Unlimit.th/" as string | null,
   /** Button labels and short prompts used by the contact buttons. */
   labels: {
-    line: "แอดไลน์",
+    line: "แอด LINE",
     lineLong: "คุยกับเราทาง LINE",
     call: "โทรหาเรา",
     askPrice: "ขอราคาจริงทาง LINE",
@@ -45,11 +45,11 @@ export const contact = {
     title: "ขอราคาจริงง่าย ๆ ใน 3 ขั้นตอน",
     body: "ที่ปรึกษาขอราคาจริงจากบริษัทประกันให้ พร้อมอธิบายความคุ้มครอง ไม่มีค่าใช้จ่าย",
     steps: [
-      { title: "แอดไลน์", body: `กดปุ่มด้านล่าง หรือค้นหา ${lineId} ในแอป LINE` },
+      { title: "แอด LINE", body: `กดปุ่มด้านล่าง หรือค้นหา ${lineId} ในแอป LINE` },
       { title: "บอกรถของคุณ", body: "ยี่ห้อ รุ่น ปีรถ และสิ่งที่สำคัญกับคุณ" },
       { title: "รับราคาจริง", body: "พร้อมคำอธิบาย ตัดสินใจเมื่อคุณพร้อม" },
     ],
-    qrCaption: "สแกนเพื่อแอดไลน์",
+    qrCaption: "สแกนเพื่อแอด LINE",
   },
   /** Prefilled LINE messages. The customer sees and can edit them before sending. */
   messages: {

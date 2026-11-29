@@ -120,7 +120,7 @@ export function QuoteWizard({ catalog }: { catalog: VehicleCatalog }) {
       <JourneySteps current={stepIndex[step]} />
 
       <div className="card mt-6 rounded-xl2 border-white p-5 shadow-float sm:mt-8 sm:p-9">
-        <p className="eyebrow text-[11px] sm:text-xs">{stepEyebrow[step]}</p>
+        <p className="eyebrow">{stepEyebrow[step]}</p>
 
         {step !== "car" && vehicle && (
           <MyCarChip
@@ -278,7 +278,7 @@ function MyCarChip({ label, value, changeHref }: { label: string; value: string 
         <CarFront className="h-5 w-5" strokeWidth={1.75} />
       </span>
       <span className="min-w-0 flex-1 leading-tight">
-        <span className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-600">My Car</span>
+        <span className="block text-[12px] font-semibold uppercase tracking-[0.14em] text-brand-600">My Car</span>
         <span className="block font-display text-[15px] font-semibold text-navy-900">{label}</span>
         {value && (
           <span className="mt-0.5 block text-xs text-navy-500">
@@ -333,7 +333,7 @@ function OptionCard(props: {
           aria-hidden
           className={cx(
             "inline-flex h-6 w-6 shrink-0 items-center justify-center border-2 transition-colors sm:absolute sm:right-4 sm:top-4",
-            props.type === "radio" ? "rounded-full" : "rounded-lg",
+            props.type === "radio" ? "rounded-full" : "rounded-xl",
             props.checked ? "border-brand-600 bg-brand-600 text-white" : "border-navy-200 bg-white",
           )}
         >

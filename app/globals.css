@@ -36,6 +36,10 @@
   .eyebrow {
     @apply text-xs font-semibold uppercase tracking-[0.24em] text-brand-600;
   }
+  /* Thai eyebrow: same size and colour, no tracking or uppercase (Thai letters must not be spaced apart). */
+  .eyebrow-th {
+    @apply tracking-normal normal-case;
+  }
   .h-section {
     @apply font-display text-[26px] font-bold leading-[1.25] text-navy-900 sm:text-[32px];
   }

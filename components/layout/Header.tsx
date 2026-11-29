@@ -45,7 +45,7 @@ export function Header() {
                     href={item.href}
                     aria-current={isActive(item.href) ? "page" : undefined}
                     className={cx(
-                      "relative rounded-lg px-3 py-2 text-[15px] transition-colors",
+                      "relative rounded-xl px-3 py-2 text-[15px] transition-colors",
                       isActive(item.href) ? "font-semibold text-brand-700" : "text-navy-700 hover:text-brand-700",
                     )}
                   >

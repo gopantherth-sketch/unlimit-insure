@@ -2,6 +2,24 @@
 
 Blue/white fintech direction (PROJECT_MASTER.md §6, §37). Visual target: `design/mockups/homepage-selected.webp` (spec: `design/mockup-spec.md`). Tokens live in `tailwind.config.ts`; component classes in `app/globals.css`.
 
+## At a glance (one set, 2026-11-29, UNL#59)
+
+The single reference for colours, fonts, buttons and spacing. Details per area follow below; audit in `docs/design-review/2026-11-29/system-audit.md`.
+
+| Area | Rule |
+| --- | --- |
+| Colour roles | Action `brand-600` (hover 700, pressed 800) · LINE actions only `line-600` · text `navy-900`, secondary `navy-500` (on `wash` too; `navy-400` only on white) · borders `navy-100` · page `canvas`, sections `wash` · status `success` / `warning` / `danger` |
+| Fonts | Prompt for `h1`–`h3`, numbers on display; IBM Plex Sans Thai for everything else; Allura once (hero script) |
+| Type steps | Display 38 / 52 / 60 · H1 30 / 40 · H2 26 / 32 · H3 20 · Card title 18 · Body-lg 17 · Body 16 · Body-sm 15 · Meta 13 (Thai minimum) · Micro 12 (Latin only). Use these; no other sizes in new code |
+| Buttons | `buttonClass()`: `rounded-xl` by default. Primary (one per view area), secondary (outlined), ghost (text-like), white (on dark). Heights `sm` 36 · `md` 44 · `lg` 48 / 56. LINE uses `LineButton`, always first and widest |
+| Pills | Only for chips, tags, filters and status badges, never for actions |
+| Eyebrow | Short English, 12 px, uppercase, tracked. Thai eyebrow: same size and colour, no tracking, no uppercase |
+| Icons | lucide, outlined, stroke 1.5–2. One icon per idea: never the same icon on sibling cards |
+| Spacing | 4 px base. Inside cards 20–24 px (`p-5` / `p-6`); between cards 16–24 px; sections `py-16` phone, `py-20` desktop; container 1200 px with 16 / 24 / 32 px gutters |
+| Radius | Inputs and buttons 12 (`rounded-xl`) · inner panels 16 (`rounded-2xl`) · cards 20–24 (`rounded-card`, `rounded-xl2`) · chips full. No `rounded-lg` |
+| Elevation | `shadow-card` resting · `shadow-lift` primary button and hover · `shadow-float` header and floating bars |
+| CTA density | A page shows the LINE + phone pair at most 3 times (top, middle, end). Other sections use one quiet text link |
+
 ## Color
 
 | Token | Hex | Use |
@@ -55,7 +73,7 @@ Numbers use `.tabular` (tabular figures).
 
 ## Components
 
-- **Buttons** (`components/ui/button.ts`): `primary` (solid blue), `secondary` (outlined), `ghost`, `white` (on blue/navy). Sizes `sm` 36 px, `md` 44 px, `lg` 48–56 px. Tap targets ≥ 44 px on mobile. Pills by default; passing a `rounded-*` class (e.g. `rounded-xl`) gives the mockup's rounded-rectangle buttons (header "ปรึกษาฟรี", quick-quote CTA, "ดูเพิ่มเติม").
+- **Buttons** (`components/ui/button.ts`): `primary` (solid blue), `secondary` (outlined), `ghost`, `white` (on blue/navy). Sizes `sm` 36 px, `md` 44 px, `lg` 48–56 px. Tap targets ≥ 44 px on mobile. Rounded-xl by default (2026-11-29); pass `rounded-full` only for a chip-like control.
 - **Header**: floating white rounded card (`rounded-2xl`, `shadow-float`) inside a sticky bar with 8–12 px inset. Nav: ประกันรถยนต์ · เช็กเบี้ย · บทความ · บริการหลังการขาย · เกี่ยวกับเรา. "เข้าสู่ระบบ" is shown non-interactive with a "เร็ว ๆ นี้" chip until customer accounts exist.
 - **Quick quote card**: tab strip on a pale bar; active tab is white with a 4 px blue top bar. Motor + EV live; มอเตอร์ไซค์ / การเดินทาง / สุขภาพ disabled with "เร็ว ๆ นี้". Selects carry a decorative icon tile (`VehicleSelector withIcons`).
 - **Feature row / Why cards**: outlined lucide icons at 40–44 px, stroke 1.5, no tiles. Below `sm` both switch to compact rows with the icon on the left (feature icons in a 48 px `wash` tile), which keeps the phone page short. Hero trust points sit in one `wash` panel below 420 px.

@@ -19,8 +19,8 @@ const sizes: Record<ButtonSize, string> = {
   lg: "h-12 px-6 text-base sm:h-14 sm:px-7",
 };
 
-/** Pills by default; pass a `rounded-*` class in `extra` for the mockup's rounded-rectangle buttons. */
+/** Rounded-xl by default (design-system.md, UNL#59); pass another `rounded-*` class in `extra` to override. */
 export function buttonClass(variant: ButtonVariant = "primary", size: ButtonSize = "md", extra?: string): string {
-  const shape = extra && /(^|\s)rounded-/.test(extra) ? undefined : "rounded-full";
+  const shape = extra && /(^|\s)rounded-/.test(extra) ? undefined : "rounded-xl";
   return cx(base, shape, variants[variant], sizes[size], extra);
 }

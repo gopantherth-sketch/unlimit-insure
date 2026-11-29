@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Photo } from "@/components/brand/Photo";
-import { buttonClass } from "@/components/ui/button";
 import { homeCopy } from "@/content/home";
 
 /** Full-bleed lifestyle band: photo left fading into a pale-blue quote panel (mockup §7). */
@@ -20,9 +19,10 @@ export function LifestyleBanner() {
             <p id="lifestyle-quote" className="mt-5 font-display text-[24px] font-semibold leading-[1.5] text-navy-900 sm:text-[30px]">
               {homeCopy.lifestyleQuote}
             </p>
-            <Link href="/advisor" className={buttonClass("primary", "lg", "mt-8")}>
+            {/* A quiet link: the homepage keeps solid CTAs to the hero, LINE band and closing panel (UNL#59). */}
+            <Link href="/advisor" className="link-arrow mt-6 text-base">
               {homeCopy.lifestyleCta}
-              <ArrowRight aria-hidden className="h-5 w-5" />
+              <ArrowRight aria-hidden className="h-4 w-4" />
             </Link>
           </div>
         </div>

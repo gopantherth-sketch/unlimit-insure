@@ -45,7 +45,7 @@ export default async function HomePage() {
       {SHOW_PRICES && demo && demo.quotes.length > 1 && <SmartCompareDemo vehicle={demo.vehicle} quotes={demo.quotes} />}
       <section aria-labelledby="sim-title" className="bg-white pb-16 pt-14 sm:pb-20 sm:pt-16">
         <div className="container-page">
-          <SectionHeading id="sim-title" eyebrow="Real-life coverage" title={homeCopy.scenarioTitle} body={homeCopy.scenarioBody} />
+          <SectionHeading id="sim-title" title={homeCopy.scenarioTitle} body={homeCopy.scenarioBody} />
           <ScenarioGuide placement="home" />
         </div>
       </section>

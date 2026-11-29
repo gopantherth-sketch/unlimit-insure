@@ -123,6 +123,26 @@ export function AdvisorContact({ context, car, fromText, planNames, quiet }: Pro
           </dl>
         </section>
       )}
+
+      {/* Nothing chosen yet: the right column explains what happens next instead of staying empty (UNL#59). */}
+      {summary.length === 0 && (
+        <section aria-labelledby={`${id}-next`} className="rounded-xl2 border border-brand-100 bg-gradient-to-br from-brand-50 via-white to-white p-6 shadow-card sm:p-7">
+          <h2 id={`${id}-next`} className="text-xl font-bold text-navy-900">
+            {contact.quoteBand.title}
+          </h2>
+          <ol className="mt-5 space-y-4">
+            {contact.quoteBand.steps.map((s, i) => (
+              <li key={s.title} className="flex gap-3.5">
+                <span className="tabular inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-600 text-[15px] font-bold text-white">{i + 1}</span>
+                <div>
+                  <p className="font-semibold text-navy-900">{s.title}</p>
+                  <p className="mt-0.5 text-[15px] leading-relaxed text-navy-600">{s.body}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </section>
+      )}
     </div>
   );
 }

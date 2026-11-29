@@ -98,7 +98,7 @@ export default async function PlanPage({ params, searchParams }: { params: Param
                   if (fields.length === 0) return null;
                   return (
                     <div key={g} className="mt-6">
-                      <h3 className="rounded-lg bg-wash px-3 py-2 font-sans text-[13px] font-semibold text-brand-700">{fieldGroupLabel[g]}</h3>
+                      <h3 className="rounded-xl bg-wash px-3 py-2 font-sans text-[13px] font-semibold text-brand-700">{fieldGroupLabel[g]}</h3>
                       <dl className="mt-2 divide-y divide-navy-100">
                         {fields.map((f) => {
                           const v = f.value(quote);

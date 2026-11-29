@@ -20,7 +20,7 @@ export default async function ShopPage() {
   const shopProducts = await getShopCatalog(await getDb());
   return (
     <div className="bg-canvas pb-16">
-      <PageHero id="shop-title" eyebrow={shopCopy.eyebrow} title={shopCopy.title} body={shopCopy.intro} />
+      <PageHero id="shop-title" title={shopCopy.title} body={shopCopy.intro} />
       <div className="container-page space-y-10">
         {shopProducts.length === 0 && <p className="card p-5 text-navy-700">{shopCopy.empty}</p>}
         {/* D10: two columns on phones, so a short list is not five screens of photos. */}

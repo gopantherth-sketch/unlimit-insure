@@ -31,7 +31,7 @@ export function ProductGallery({ product }: { product: ShopProduct }) {
                 aria-label={`ดูรูปที่ ${i + 1} จาก ${photos.length}`}
                 aria-pressed={i === at}
                 className={cx(
-                  "block aspect-square w-full overflow-hidden rounded-lg bg-wash ring-offset-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600",
+                  "block aspect-square w-full overflow-hidden rounded-xl bg-wash ring-offset-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600",
                   i === at ? "ring-2 ring-navy-900" : "opacity-80 hover:opacity-100",
                 )}
               >

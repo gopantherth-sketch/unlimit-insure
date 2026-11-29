@@ -30,8 +30,7 @@ export default async function AdvisorPage() {
       <section aria-labelledby="advisor-title" className="relative overflow-hidden bg-gradient-to-b from-wash to-canvas">
         <div className="container-page relative grid items-end gap-6 pt-8 sm:pt-12 lg:grid-cols-[1.4fr_1fr]">
           <div className="pb-8 lg:pb-14">
-            <p className="eyebrow">Advisor</p>
-            <h1 id="advisor-title" className="mt-3 text-[32px] font-bold leading-tight text-navy-900 sm:text-[44px]">
+            <h1 id="advisor-title" className="text-[32px] font-bold leading-tight text-navy-900 sm:text-[44px]">
               คุยกับที่ปรึกษา<span className="text-brand-600">ฟรี</span>
             </h1>
             <p className="mt-3 max-w-2xl text-[17px] leading-relaxed text-navy-600 sm:text-lg">

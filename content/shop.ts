@@ -52,7 +52,7 @@ export const shopCopy = {
   total: "รวม",
   shippingNote: "ยังไม่รวมค่าส่ง แอดมินแจ้งในแชต",
   soldOut: "สินค้าหมด",
-  empty: "ยังไม่มีสินค้าในร้าน [รอข้อมูล]",
+  empty: "ยังไม่มีสินค้าในร้านตอนนี้",
   orderButton: "สั่งซื้อทาง LINE",
   backToShop: "กลับไปร้านค้า",
   /** Prefilled LINE order message. The first line lets admins filter shop chats; keep it unchanged. */

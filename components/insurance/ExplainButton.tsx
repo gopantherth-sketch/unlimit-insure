@@ -31,7 +31,8 @@ export function ExplainButton({ term, withLabel = false, className }: Props) {
         aria-label={withLabel ? undefined : `อธิบาย ${entry.term} ให้เข้าใจง่าย`}
         className={cx(
           "inline-flex shrink-0 items-center gap-1 rounded-full text-brand-600 transition-colors hover:text-brand-800",
-          withLabel ? "px-2 py-1 text-xs font-medium hover:bg-brand-50" : "p-1 hover:bg-brand-50",
+          // Icon-only: 24 px to look at, 44 px to tap (invisible ::after hit area, UNL#59).
+          withLabel ? "px-2 py-1 text-xs font-medium hover:bg-brand-50" : "relative p-1 hover:bg-brand-50 after:absolute after:-inset-2.5 after:content-['']",
           className,
         )}
       >

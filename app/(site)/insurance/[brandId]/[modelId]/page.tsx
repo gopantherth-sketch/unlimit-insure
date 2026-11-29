@@ -3,7 +3,8 @@ import { breadcrumbLd } from "@/lib/structured-data";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight, ChevronDown, ShieldCheck } from "lucide-react";
+import { ArrowRight, ChevronDown } from "lucide-react";
+import { considerationIcon } from "@/lib/consideration-icon";
 import { TrackView } from "@/components/TrackView";
 import { InsuranceCard } from "@/components/insurance/InsuranceCard";
 import { buttonClass } from "@/components/ui/button";
@@ -67,13 +68,16 @@ export default async function ModelPage({ params }: { params: Params }) {
         <section aria-labelledby="consider" className="mt-4">
           <h2 id="consider" className="h-section">สิ่งที่ควรพิจารณาสำหรับรถรุ่นนี้</h2>
           <ul className="mt-6 grid gap-4 md:grid-cols-3">
-            {copy.considerations.map((c) => (
+            {copy.considerations.map((c) => {
+              const Icon = considerationIcon(c.title);
+              return (
               <li key={c.title} className="card rounded-xl2 p-6">
-                <ShieldCheck aria-hidden className="h-10 w-10 text-brand-600" strokeWidth={1.5} />
+                <Icon aria-hidden className="h-10 w-10 text-brand-600" strokeWidth={1.5} />
                 <h3 className="mt-4 text-lg font-bold text-navy-900">{c.title}</h3>
                 <p className="mt-1.5 text-[15px] leading-relaxed text-navy-600">{c.body}</p>
               </li>
-            ))}
+              );
+            })}
           </ul>
         </section>
 

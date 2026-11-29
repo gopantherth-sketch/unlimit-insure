@@ -21,7 +21,7 @@ export function Hero({ catalog }: { catalog: VehicleCatalog }) {
   return (
     <section aria-labelledby="hero-title" className="relative overflow-hidden bg-white lg:-mt-[88px] lg:pt-[88px]">
       {/* Mobile / tablet: photo on top. */}
-      <div className="relative mt-2 h-[240px] sm:h-[340px] lg:hidden">
+      <div className="relative mt-2 h-[200px] sm:h-[320px] lg:hidden">
         <HeroPhoto />
         <ScriptAccent lines={["Drive", "With Confidence"]} className="absolute left-5 top-6 -rotate-[8deg] text-[34px] sm:left-10 sm:text-5xl" />
       </div>
@@ -34,10 +34,9 @@ export function Hero({ catalog }: { catalog: VehicleCatalog }) {
 
       <div className="container-page relative">
         <div className="max-w-[560px] pb-8 pt-7 sm:pt-10 lg:min-h-[500px] lg:pb-14 lg:pt-16 xl:max-w-[600px]">
-          <p className="eyebrow text-xs">{homeCopy.eyebrow}</p>
           <h1
             id="hero-title"
-            className="mt-4 text-[38px] font-bold leading-[1.18] tracking-[-0.01em] text-navy-900 sm:text-[52px] lg:text-[58px] xl:text-[62px]"
+            className="text-[38px] font-bold leading-[1.18] tracking-[-0.01em] text-navy-900 sm:text-[52px] lg:text-[58px] xl:text-[62px]"
           >
             {homeCopy.heroTitleLine1}
             <br />

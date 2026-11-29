@@ -46,7 +46,7 @@ export function ScenarioGuide({
               <label
                 key={id}
                 className={cx(
-                  "inline-flex cursor-pointer items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-brand-500",
+                  "inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-full border px-4 py-2 text-[15px] font-medium transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-brand-500",
                   on ? "border-brand-600 bg-brand-600 text-white" : "border-navy-200 bg-white text-navy-700 hover:border-brand-300",
                 )}
               >
@@ -80,7 +80,8 @@ export function ScenarioGuide({
       <p className="mt-5 text-sm text-navy-600">คำตอบขึ้นอยู่กับแผนและเงื่อนไขกรมธรรม์ที่คุณได้รับ</p>
       <div className="mt-4 flex flex-wrap gap-3">
         <LineButton placement={placement} message={message} label="ถามเรื่องนี้ทาง LINE" />
-        <CallButton placement={placement} showNumber />
+        {/* Homepage: LINE only here; the full LINE + call pair stays in the hero, LINE band and closing panel (UNL#59). */}
+        {placement !== "home" && <CallButton placement={placement} showNumber />}
       </div>
     </div>
   );
