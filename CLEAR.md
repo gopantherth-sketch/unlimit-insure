@@ -4,8 +4,8 @@ Process: `D:\core-process\AGENTS.md`
 
 Code:  UNL
 Usually: —
-Local: 20261125-9aec0ad-1 · http://127.0.0.1:8787
-Live:  20261125-9aec0ad-1 · 2026-11-25
+Local: 20261129-5c7885d-1 · http://127.0.0.1:8787
+Live:  20261129-5c7885d-1 · 2026-11-29
 
 Nithi marks by number: `do: 3, 5 · later: 4 · drop: 2`. Only `do` is work.
 
@@ -33,7 +33,7 @@ Rows came from the old backlog in `docs/agents.md` (adopt 2026-11-18); its ID is
 | 56 | FB page: no post visible after 28 Sep (logged-out view); week 1 post 1 (due 11-25) not seen | live | | Nithi posts (UNL#50 drafts) | open | |
 | 57 | FB page profile vs site: intro says "ต่อพรบ.แบบออนไลน์ (รับได้ทันที)" while purchase is off; no unlimitinsure.com link; email `unlimit.adm@gmail.com` not `info@unlimitinsure.com`; LINE `lin.ee/9zVay6L`: confirm it is @unlimit.insure | live | | Nithi edits the page (Page settings) | open | |
 | 58 | FB voice: page posts use "นะคะ" and mascot อารีเกเตอร์; site and UNL#52 drafts use the neutral voice (no ครับ/ค่ะ). Pick one voice for posts | live | | Nithi decides; drafts follow | open | |
-| 59 | Production-look design pass on the public pages (Nithi 11-29 via CORE: "looks like a production version, and ready for marketing"): critique, design system, fixes, UX copy, accessibility; before/after screenshots | app | Real people/cars/places stay Nithi's photos (18/33/38); no insurer logos (21); no stack change; no new facts | Critique, system audit, UX copy in `docs/design-review/2026-11-29/`; before/after in `compare/`; built by Claude 11-29, local http://127.0.0.1:8787, not committed | built | |
+| 59 | Production-look design pass on the public pages (Nithi 11-29 via CORE: "looks like a production version, and ready for marketing"): critique, design system, fixes, UX copy, accessibility; before/after screenshots | app | Real people/cars/places stay Nithi's photos (18/33/38); no insurer logos (21); no stack change; no new facts | Critique, system audit, UX copy in `docs/design-review/2026-11-29/`; before/after in `compare/`; built by Claude 11-29, local http://127.0.0.1:8787, not committed | done 11-29 | 20261129-5c7885d-1 |
 Where: `mock` · `app` · `live`
 Status: `open` · `do` · `built` · `help` · `done` · `later` · `drop`. Date and builder: `done 11-17 · Claude`. Fit is advisory: `fit: Cursor`.
 Numbers are never reused. One line per row. At the start of a batch, `done` rows move to `DONE.md`.
