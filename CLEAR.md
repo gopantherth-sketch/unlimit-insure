@@ -4,7 +4,7 @@ Process: `D:\core-process\AGENTS.md`
 
 Code:  UNL
 Usually: —
-Local: 20261129-8a7711d-1 · http://127.0.0.1:8787
+Local: 20261203-9511a09-1 · http://127.0.0.1:8787
 Live:  20261129-8a7711d-1 · 2026-11-29
 
 Nithi marks by number: `do: 3, 5 · later: 4 · drop: 2`. Only `do` is work.
