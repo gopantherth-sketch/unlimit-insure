@@ -1,5 +1,7 @@
 import { JsonLd } from "@/components/seo/JsonLd";
-import { breadcrumbLd } from "@/lib/structured-data";
+import { articleLd, breadcrumbLd } from "@/lib/structured-data";
+import { Photo } from "@/components/brand/Photo";
+import { thaiDate } from "@/lib/thai";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -11,7 +13,7 @@ import { buttonClass } from "@/components/ui/button";
 import { PageHero } from "@/components/ui/PageHero";
 import { glossary } from "@/content/glossary";
 import { labArticles } from "@/content/lab";
-import { LAB_SHARE_SIZE, labShareImage } from "@/lib/lab-photos";
+import { LAB_SHARE_SIZE, labPhotoSlot, labShareImage } from "@/lib/lab-photos";
 
 type Params = Promise<{ slug: string }>;
 
@@ -49,11 +51,17 @@ export default async function LabArticlePage({ params }: { params: Params }) {
   const { slug } = await params;
   const article = labArticles.find((a) => a.slug === slug);
   if (!article) notFound();
+  const path = `/lab/${article.slug}`;
+  const photo = labPhotoSlot[article.slug];
+  const related = article.related.map((s) => labArticles.find((a) => a.slug === s)).filter((a) => a !== undefined);
 
   return (
     <article aria-labelledby="article-title" className="bg-canvas pb-16">
       <TrackView name="lab_viewed" dim={article.slug} />
-      <JsonLd data={breadcrumbLd([{ name: "Insurance Lab", path: "/lab" }, { name: article.title, path: `/lab/${article.slug}` }])} />
+      <JsonLd data={breadcrumbLd([{ name: "Insurance Lab", path: "/lab" }, { name: article.title, path }])} />
+      <JsonLd
+        data={articleLd({ title: article.title, summary: article.summary, path, image: labShareImage(article.slug) ?? "/og-image.jpg", published: article.published })}
+      />
       <PageHero
         id="article-title"
         narrow
@@ -67,12 +75,20 @@ export default async function LabArticlePage({ params }: { params: Params }) {
         title={article.title}
         body={article.summary}
       >
-        <p className="mt-3 inline-flex items-center gap-1.5 text-sm text-navy-400">
-          <Clock aria-hidden className="h-4 w-4" />
-          อ่าน {article.readMinutes} นาที
+        <p className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-navy-400">
+          <time dateTime={article.published}>เผยแพร่ {thaiDate(article.published)}</time>
+          <span className="inline-flex items-center gap-1.5">
+            <Clock aria-hidden className="h-4 w-4" />
+            อ่าน {article.readMinutes} นาที
+          </span>
         </p>
       </PageHero>
       <div className="container-page max-w-4xl">
+        {photo && (
+          <div className="relative mb-10 aspect-[3/2] overflow-hidden rounded-xl2 bg-wash shadow-card sm:aspect-[2/1]">
+            <Photo slot={photo} alt="" priority sizes="(min-width: 960px) 896px, 100vw" />
+          </div>
+        )}
         <div>
           <LabTool tool={article.tool} />
         </div>
@@ -107,6 +123,27 @@ export default async function LabArticlePage({ params }: { params: Params }) {
                 <li key={t} className="inline-flex items-center gap-1 rounded-full bg-white py-1 pl-3.5 pr-1 text-sm font-medium text-navy-700 shadow-card">
                   {glossary[t].term}
                   <ExplainButton term={t} />
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        {related.length > 0 && (
+          <section aria-labelledby="related" className="mt-10">
+            <h2 id="related" className="text-lg font-bold text-navy-900">
+              อ่านต่อ
+            </h2>
+            <ul className="mt-3 grid gap-3 sm:grid-cols-3">
+              {related.map((r) => (
+                <li key={r.slug}>
+                  <Link href={`/lab/${r.slug}`} className="card group flex h-full min-h-[44px] flex-col justify-between gap-3 p-4 transition-shadow hover:shadow-lift">
+                    <span className="text-[15px] font-semibold leading-snug text-navy-900 group-hover:text-brand-700">{r.title}</span>
+                    <span className="inline-flex items-center gap-1 text-[13px] text-navy-400">
+                      <Clock aria-hidden className="h-3.5 w-3.5" />
+                      อ่าน {r.readMinutes} นาที
+                    </span>
+                  </Link>
                 </li>
               ))}
             </ul>

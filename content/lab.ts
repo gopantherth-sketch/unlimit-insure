@@ -3,10 +3,12 @@ import type { LabArticle } from "./types";
 // Insurance Lab articles. Each ends by connecting the reader to an advisor quote for their own car.
 // All numbers are illustrative examples.
 
-export const labArticles: LabArticle[] = [
+const articles: LabArticle[] = [
   {
     // UNL#62: seasonal (New Year travel). Draft 12-03, waiting for Nithi's wording approval.
     slug: "new-year-trip-check",
+    published: "2026-12-03",
+    related: ["insurance-types", "both-type1-who-pays", "flood-cover"],
     title: "ก่อนเดินทางปีใหม่ เช็กวันหมด พ.ร.บ. และประกันรถ",
     summary:
       "ก่อนขับรถกลับบ้านหรือไปเที่ยวช่วงปีใหม่ เช็กวันสิ้นสุดของ พ.ร.บ. และประกันรถ เอกสารที่ควรมีติดรถ และสภาพรถก่อนออกเดินทาง",
@@ -72,6 +74,8 @@ export const labArticles: LabArticle[] = [
   },
   {
     slug: "type1-vs-2plus",
+    published: "2026-09-25",
+    related: ["insurance-types", "what-is-excess", "dealer-vs-garage"],
     title: "ประกันชั้น 1 กับ 2+ ต่างกันอย่างไร เลือกแบบไหนให้เหมาะกับรถ",
     summary:
       "เทียบความคุ้มครองประกันชั้น 1 กับ 2+ ให้เห็นชัดทั้งรถหาย ไฟไหม้ และการชนไม่มีคู่กรณี หากไม่แน่ใจทัก LINE @unlimit.insure ให้คนช่วยดูให้ได้",
@@ -121,6 +125,8 @@ export const labArticles: LabArticle[] = [
 
   {
     slug: "dealer-vs-garage",
+    published: "2026-09-25",
+    related: ["type1-vs-2plus", "what-is-excess", "insurance-types"],
     title: "ซ่อมศูนย์ กับ ซ่อมอู่ เลือกแบบไหนดี",
     summary:
       "ซ่อมศูนย์กับซ่อมอู่ต่างกันทั้งเรื่องเบี้ย ความสะดวก และอายุรถที่รับได้ มาดูว่าควรคิดเรื่องอะไรบ้างก่อนเลือก",
@@ -165,6 +171,8 @@ export const labArticles: LabArticle[] = [
 
   {
     slug: "what-is-excess",
+    published: "2026-09-25",
+    related: ["type1-vs-2plus", "both-type1-who-pays", "dealer-vs-garage"],
     title: "ค่า Excess หรือค่าเสียหายส่วนแรก คืออะไร",
     summary:
       "ค่า Excess หรือค่าเสียหายส่วนแรก คือเงินที่คุณจ่ายเองก่อนในแต่ละครั้งที่เคลม เลือกไว้แล้วเบี้ยอาจถูกลง ลองคิดตัวอย่างว่าแบบไหนเหมาะกับคุณ",
@@ -218,6 +226,8 @@ export const labArticles: LabArticle[] = [
 
   {
     slug: "flood-cover",
+    published: "2026-09-25",
+    related: ["insurance-types", "type1-vs-2plus", "what-is-excess"],
     title: "รถน้ำท่วม ประกันคุ้มครองไหม",
     summary:
       "ไม่ใช่ทุกแผนที่รวมความคุ้มครองน้ำท่วม มาดูว่าควรเช็กอะไรบ้าง และทำอย่างไรเมื่อรถของคุณเจอน้ำท่วม",
@@ -271,6 +281,8 @@ export const labArticles: LabArticle[] = [
 
   {
     slug: "ev-insurance",
+    published: "2026-09-25",
+    related: ["ev-claims", "byd-ev-insurance", "dealer-vs-garage"],
     title: "ประกันรถ EV ต่างจากรถน้ำมันอย่างไร เช็กจุดสำคัญก่อนทำประกัน",
     summary:
       "รถไฟฟ้ามีเงื่อนไขความคุ้มครองแบตและที่ชาร์จที่ต่างจากรถทั่วไป มาดูวิธีอ่านกรมธรรม์ให้เข้าใจ หรือแอด LINE @unlimit.insure ให้คนช่วยแนะนำ",
@@ -319,6 +331,8 @@ export const labArticles: LabArticle[] = [
   },
   {
     slug: "ev-claims",
+    published: "2026-11-20",
+    related: ["ev-insurance", "byd-ev-insurance", "both-type1-who-pays"],
     title: "รถ EV เคลมประกันต่างจากรถทั่วไปไหม",
     summary: "ขั้นตอนเคลมรถไฟฟ้าคล้ายรถทั่วไป แต่มีเรื่องแบตเตอรี่ อู่ที่ซ่อม EV ได้ และเวลารออะไหล่ ที่ควรรู้ไว้ก่อนเกิดเหตุ",
     ctaLabel: "อ่านเพิ่มเติม",
@@ -378,6 +392,8 @@ export const labArticles: LabArticle[] = [
   },
   {
     slug: "byd-ev-insurance",
+    published: "2026-11-20",
+    related: ["ev-insurance", "ev-claims", "dealer-vs-garage"],
     title: "ประกันรถไฟฟ้า BYD ควรดูอะไรบ้าง",
     summary: "คู่มือสั้นสำหรับเจ้าของ BYD Dolphin, Atto 3, Seal, Sealion 7 และ M6 ว่าควรดูอะไรในประกันรถไฟฟ้าก่อนเลือกแผน",
     ctaLabel: "อ่านเพิ่มเติม",
@@ -429,6 +445,8 @@ export const labArticles: LabArticle[] = [
   },
   {
     slug: "insurance-types",
+    published: "2026-11-23",
+    related: ["type1-vs-2plus", "what-is-excess", "dealer-vs-garage"],
     title: "ประกันชั้น 1, 2+, 3+ และ 3 คุ้มครองอะไรบ้าง",
     summary: "สรุปสั้นแต่ละชั้นว่าดูแลอะไร ไม่ดูแลอะไร ตั้งแต่ชั้น 1 ถึงชั้น 3 พร้อมคำถามที่ช่วยให้เลือกชั้นที่เข้ากับการใช้รถของคุณ",
     ctaLabel: "อ่านเพิ่มเติม",
@@ -490,6 +508,8 @@ export const labArticles: LabArticle[] = [
   },
   {
     slug: "both-type1-who-pays",
+    published: "2026-11-23",
+    related: ["what-is-excess", "insurance-types", "type1-vs-2plus"],
     title: "รถชนกัน มีประกันชั้น 1 ทั้งคู่ ใครจ่าย",
     summary: "เมื่อรถสองคันชนกันและมีประกันชั้น 1 ทั้งคู่ โดยทั่วไปฝ่ายไหนรับผิดชอบอะไร ควรทำอะไรที่จุดเกิดเหตุ และถ้ายังไม่ชัดว่าใครผิดจะเป็นอย่างไร",
     ctaLabel: "อ่านเพิ่มเติม",
@@ -544,3 +564,23 @@ export const labArticles: LabArticle[] = [
     ],
   },
 ];
+
+// Order on /lab and the homepage (UNL#55): the seasonal article, then the basics, then repairs, flood and EV.
+const order = [
+  "new-year-trip-check",
+  "insurance-types",
+  "type1-vs-2plus",
+  "what-is-excess",
+  "both-type1-who-pays",
+  "dealer-vs-garage",
+  "flood-cover",
+  "ev-insurance",
+  "ev-claims",
+  "byd-ev-insurance",
+];
+
+export const labArticles: LabArticle[] = order.map((slug) => {
+  const a = articles.find((x) => x.slug === slug);
+  if (!a) throw new Error(`content/lab.ts: no article ${slug}`);
+  return a;
+});

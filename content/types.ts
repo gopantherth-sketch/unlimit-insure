@@ -78,6 +78,10 @@ export interface LabArticle {
   sections: LabSection[];
   /** Glossary terms to surface at the end of the article. */
   relatedTerms: GlossaryKey[];
+  /** First published, YYYY-MM-DD (UNL#54). */
+  published: string;
+  /** 2–3 other article slugs shown as "อ่านต่อ" links (UNL#54). */
+  related: string[];
   verify?: string[];
 }
 
