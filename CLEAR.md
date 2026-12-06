@@ -5,7 +5,7 @@ Process: `D:\core-process\AGENTS.md`
 Code:  UNL
 Usually: —
 Local: 20261206-67e2b56-1 · http://127.0.0.1:8787
-Live:  20261203-9511a09-1 · 2026-12-03
+Live:  20261206-67e2b56-1 · 2026-12-06
 
 Nithi marks by number: `do: 3, 5 · later: 4 · drop: 2`. Only `do` is work.
 
@@ -28,8 +28,8 @@ Rows came from the old backlog in `docs/agents.md` (adopt 2026-11-18); its ID is
 | 37 | O5 · Owner: receiving account for premiums (name, PromptPay or bank) | live | | Unblocks row 9 | open | |
 | 38 | O12 · Owner: shop details — seller, products, variants, prices, starting stock, own product photos | live | | 11-19: 2 products live in D1 (sponge 50 บาท, cloth 35 บาท, stock 50 each, published, approved W13 text, photos). Still needed: seller name, plain cloth photo (placeholder `microfiber-cloth` deleted 11-19) | open | |
 | 39 | O13 · Owner: shop checks — accountant (DBD, VAT, receipts) and licensed reviewer | live | | Unblocks row 12 | open | |
-| 54 | Lab article pages: show the article photo, a published/updated date, 2–3 related-article links (e.g. `insurance-types` names `type1-vs-2plus` but does not link it), and Article JSON-LD | app | Insurance copy unchanged | Built 12-06 by Claude: photo under the title, "เผยแพร่" date (first commit date per article), 2–3 "อ่านต่อ" links, Article JSON-LD; test `lib/lab-content.test.ts` | built | |
-| 55 | `/lab` order: the starter articles `insurance-types` and `both-type1-who-pays` are last; put the basics first | app | | Built 12-06 by Claude: order in `content/lab.ts` (seasonal New Year article, then insurance-types, type1-vs-2plus, excess, who-pays, repairs, flood, EV) | built | |
+| 54 | Lab article pages: show the article photo, a published/updated date, 2–3 related-article links (e.g. `insurance-types` names `type1-vs-2plus` but does not link it), and Article JSON-LD | app | Insurance copy unchanged | Built 12-06 by Claude: photo under the title, "เผยแพร่" date (first commit date per article), 2–3 "อ่านต่อ" links, Article JSON-LD; test `lib/lab-content.test.ts` | done 12-06 | 20261206-67e2b56-1 |
+| 55 | `/lab` order: the starter articles `insurance-types` and `both-type1-who-pays` are last; put the basics first | app |  | Built 12-06 by Claude: order in `content/lab.ts` (seasonal New Year article, then insurance-types, type1-vs-2plus, excess, who-pays, repairs, flood, EV) | done 12-06 | 20261206-67e2b56-1 |
 | 56 | FB page: no post visible after 28 Sep (logged-out view); week 1 post 1 (due 11-25) not seen | live | | Nithi posts (UNL#50 drafts) | open | |
 | 57 | FB page profile vs site: LINE link `lin.ee/9zVay6L` opens LINE basic ID `@119chtup`; confirm on a phone that it is the @unlimit.insure account | live | | Done 11-29 (Claude in Nithi's Chrome): website link https://unlimitinsure.com added under About → Links. Email stays `unlimit.adm@gmail.com` (Nithi 11-29). Intro "ต่อพรบ.แบบออนไลน์ (รับได้ทันที)" is correct (Nithi 11-29). LINE link confirmed as the @unlimit.insure account (Nithi 11-29) · done 11-29 · Claude | done | |
 | 58 | FB voice: page posts use "นะคะ" and mascot อารีเกเตอร์; site and UNL#52 drafts use the neutral voice (no ครับ/ค่ะ). Pick one voice for posts | live | | Nithi decides; drafts follow | open | |
