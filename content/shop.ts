@@ -52,7 +52,17 @@ export const shopCopy = {
   total: "รวม",
   shippingNote: "ยังไม่รวมค่าส่ง แอดมินแจ้งในแชต",
   soldOut: "สินค้าหมด",
+  /** UNL#68: next step under a sold-out variant; opens LINE with this question prefilled. */
+  soldOutAsk: "ถามแอดมินทาง LINE ว่าของเข้าเมื่อไร",
+  soldOutMessage: (product: string, variant: string) =>
+    ["สอบถามสินค้า (จากเว็บไซต์)", `สินค้า: ${product}`, `แบบ: ${variant}`, "สินค้าหมด อยากทราบว่าของเข้าเมื่อไร"].join("\n"),
   empty: "ยังไม่มีสินค้าในร้านตอนนี้",
+  emptyAsk: "ถามแอดมินทาง LINE",
+  /** UNL#68: LINE message from the phone bar and the empty shop, so a shop chat does not start as an insurance one. */
+  askMessage: "สอบถามสินค้าในร้านค้า (จากเว็บไซต์)",
+  /** UNL#67: product page meta description; the price only when it is set. */
+  metaDescription: (o: { summary: string; price: string | null }) =>
+    `${o.summary}${o.price ? ` ราคา ${o.price} บาท` : ""} สั่งซื้อทาง LINE ชำระด้วยพร้อมเพย์`,
   orderButton: "สั่งซื้อทาง LINE",
   backToShop: "กลับไปร้านค้า",
   /** Prefilled LINE order message. The first line lets admins filter shop chats; keep it unchanged. */

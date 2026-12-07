@@ -79,7 +79,21 @@ export function OrderPicker({ product }: { product: ShopProduct }) {
       </div>
 
       {isSoldOut ? (
-        <p className="flex h-12 items-center justify-center rounded-xl bg-navy-50 font-semibold text-navy-500" role="status">{shopCopy.soldOut}</p>
+        <div className="space-y-2">
+          <p className="flex h-12 items-center justify-center rounded-xl bg-navy-50 font-semibold text-navy-500" role="status">{shopCopy.soldOut}</p>
+          {/* UNL#68: a next step instead of a dead end. */}
+          <a
+            href={lineMessageUrl(shopCopy.soldOutMessage(product.name, variant.label))}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => track("contact_line", "shop")}
+            className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-line-600 bg-white px-4 font-semibold text-line-700 hover:bg-line-50"
+          >
+            <MessageCircle aria-hidden className="h-5 w-5" />
+            {shopCopy.soldOutAsk}
+            <span className="sr-only"> (เปิดแอป LINE)</span>
+          </a>
+        </div>
       ) : (
         <a
           href={lineMessageUrl(orderMessage(product, variant, qty))}

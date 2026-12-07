@@ -2,6 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { CallButton, LineButton } from "@/components/contact/ContactButtons";
+import { shopCopy } from "@/content/shop";
 
 /**
  * Sticky LINE + call bar on small screens, with a spacer so it never covers the footer.
@@ -13,6 +14,8 @@ export function MobileContactBar() {
   if (pathname.startsWith("/quote")) return null;
   // D10: a product page has its own "สั่งซื้อทาง LINE" button; a second LINE bar would compete with it.
   if (pathname.startsWith("/shop/")) return null;
+  // UNL#68: on /shop the LINE button opens a shop question, not the insurance greeting.
+  const shop = pathname === "/shop";
   return (
     <>
       <div aria-hidden className="h-[76px] sm:hidden" />
@@ -22,7 +25,7 @@ export function MobileContactBar() {
       >
         {/* LINE is the main channel, so it gets the wider column. */}
         <div className="grid grid-cols-[1.4fr_1fr] gap-2">
-          <LineButton placement="mobile_bar" className="w-full" />
+          <LineButton placement="mobile_bar" message={shop ? shopCopy.askMessage : undefined} className="w-full" />
           <CallButton placement="mobile_bar" className="w-full" />
         </div>
       </nav>

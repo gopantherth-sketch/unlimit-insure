@@ -6,7 +6,10 @@ import type { ShopProduct } from "@/content/shop";
 import { cx } from "@/lib/cx";
 import { ProductImage } from "./ProductImage";
 
-/** Product page photos (C18): the chosen photo large, thumbnails under it when there is more than one. */
+/**
+ * Product page photos (C18): the chosen photo large, thumbnails under it when there is more than one.
+ * Shown whole on the wash tile like the shop cards (UNL#65), so text or a logo on a photo is never cut.
+ */
 export function ProductGallery({ product }: { product: ShopProduct }) {
   const photos = product.photos ?? (product.photo ? [product.photo] : []);
   const [at, setAt] = useState(0);
@@ -16,7 +19,7 @@ export function ProductGallery({ product }: { product: ShopProduct }) {
     <div className="space-y-3">
       <div className="aspect-square overflow-hidden rounded-xl2 bg-wash">
         {main ? (
-          <Image key={main.src} src={main.src} width={main.width} height={main.height} alt={main.alt} sizes="(min-width: 1024px) 560px, 100vw" unoptimized priority={at === 0} className="h-full w-full object-cover" />
+          <Image key={main.src} src={main.src} width={main.width} height={main.height} alt={main.alt} sizes="(min-width: 1024px) 560px, 100vw" unoptimized priority={at === 0} className="h-full w-full object-contain p-4 sm:p-6" />
         ) : (
           <ProductImage product={product} sizes="(min-width: 1024px) 560px, 100vw" />
         )}
@@ -35,7 +38,7 @@ export function ProductGallery({ product }: { product: ShopProduct }) {
                   i === at ? "ring-2 ring-navy-900" : "opacity-80 hover:opacity-100",
                 )}
               >
-                <Image src={p.src} width={p.width} height={p.height} alt="" sizes="96px" unoptimized className="h-full w-full object-cover" />
+                <Image src={p.src} width={p.width} height={p.height} alt="" sizes="96px" unoptimized className="h-full w-full object-contain p-1" />
               </button>
             </li>
           ))}

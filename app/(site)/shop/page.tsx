@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { LineButton } from "@/components/contact/ContactButtons";
 import { ProductImage } from "@/components/shop/ProductImage";
 import { SoldOutBadge } from "@/components/shop/SoldOutBadge";
 import { PageHero } from "@/components/ui/PageHero";
@@ -22,7 +23,12 @@ export default async function ShopPage() {
     <div className="bg-canvas pb-16">
       <PageHero id="shop-title" title={shopCopy.title} body={shopCopy.intro} />
       <div className="container-page space-y-10">
-        {shopProducts.length === 0 && <p className="card p-5 text-navy-700">{shopCopy.empty}</p>}
+        {shopProducts.length === 0 && (
+          <div className="card flex flex-col items-start gap-4 p-5 sm:flex-row sm:items-center sm:justify-between">
+            <p className="text-navy-700">{shopCopy.empty}</p>
+            <LineButton placement="shop" message={shopCopy.askMessage} label={shopCopy.emptyAsk} />
+          </div>
+        )}
         {/* D10: two columns on phones, so a short list is not five screens of photos. */}
         <ul className="grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-3">
           {shopProducts.map((p) => {
