@@ -10,6 +10,8 @@ export const labPhotoSlot: Record<string, PhotoSlot> = {
   "new-year-trip-check": "lifestyle",
   // UNL#71: the owner's lifestyle photo until Nithi picks one for this article.
   "storm-falling-tree": "lifestyle",
+  // UNL#71: the owner's hero SUV photo (no other article uses it) until Nithi picks one.
+  "compulsory-what-it-covers": "hero",
   "type1-vs-2plus": "articleSteering",
   "dealer-vs-garage": "articleRepair",
   "what-is-excess": "articleExcess",
