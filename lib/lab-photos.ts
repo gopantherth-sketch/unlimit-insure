@@ -8,6 +8,8 @@ import type { PhotoSlot } from "@/components/brand/Photo";
 export const labPhotoSlot: Record<string, PhotoSlot> = {
   // UNL#62 draft: the owner's lifestyle photo until Nithi picks a photo for this article.
   "new-year-trip-check": "lifestyle",
+  // UNL#71: the owner's lifestyle photo until Nithi picks one for this article.
+  "storm-falling-tree": "lifestyle",
   "type1-vs-2plus": "articleSteering",
   "dealer-vs-garage": "articleRepair",
   "what-is-excess": "articleExcess",
