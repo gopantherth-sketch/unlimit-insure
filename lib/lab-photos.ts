@@ -14,6 +14,7 @@ export const labPhotoSlot: Record<string, PhotoSlot> = {
   "compulsory-what-it-covers": "hero",
   // UNL#71: no unused owner photo left; shares insurance-types' photo until Nithi supplies one.
   "compulsory-lapsed": "articleTypes",
+  "claim-dispute-complaint": "articleWhoPays",
   "type1-vs-2plus": "articleSteering",
   "dealer-vs-garage": "articleRepair",
   "what-is-excess": "articleExcess",
