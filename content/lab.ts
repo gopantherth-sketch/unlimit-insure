@@ -7,7 +7,7 @@ const articles: LabArticle[] = [
   {
     // UNL#71 daily article (drafted 12-11 for 12-13). From OIC สสอ. 021/2569 and registrar order 46/2567, via docs/marketing/research/lab-topics/2026-12-08.md. No statutory amounts (content-style-guide).
     slug: "named-driver-someone-else",
-    published: "2026-12-13",
+    published: "2026-12-11",
     related: ["new-year-trip-check", "what-is-excess", "renewal-checklist"],
     title: "กรมธรรม์ระบุชื่อผู้ขับขี่ ถ้าคนอื่นขับแล้วเกิดเหตุ ประกันจ่ายไหม",
     summary:
@@ -57,7 +57,7 @@ const articles: LabArticle[] = [
   {
     // UNL#71 daily article (drafted 12-11 for 12-12). From OIC press release สสอ. 220/2569 (8 Dec 2026), via docs/marketing/research/2026-12-09.md.
     slug: "check-seller-licence",
-    published: "2026-12-12",
+    published: "2026-12-11",
     related: ["renewal-checklist", "claim-dispute-complaint", "compulsory-lapsed"],
     title: "ก่อนซื้อประกันรถ เช็กใบอนุญาตคนขาย และจ่ายเบี้ยให้ถูกบัญชี",
     summary:

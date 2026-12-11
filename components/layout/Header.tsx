@@ -87,6 +87,7 @@ export function Header() {
                 <Link
                   href={item.href}
                   aria-current={isActive(item.href) ? "page" : undefined}
+                  onClick={() => setOpen(false)}
                   className={cx("block rounded-xl px-3 py-3 text-base font-medium", isActive(item.href) ? "bg-brand-50 text-brand-700" : "text-navy-700")}
                 >
                   {item.label}
