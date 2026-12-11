@@ -16,6 +16,7 @@ export const labPhotoSlot: Record<string, PhotoSlot> = {
   "compulsory-lapsed": "articleTypes",
   "claim-dispute-complaint": "articleWhoPays",
   "renewal-checklist": "articleSteering",
+  "named-driver-someone-else": "articleSteering",
   "check-seller-licence": "articleWhoPays",
   "type1-vs-2plus": "articleSteering",
   "dealer-vs-garage": "articleRepair",

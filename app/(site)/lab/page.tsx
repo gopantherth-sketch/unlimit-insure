@@ -17,6 +17,7 @@ export const metadata: Metadata = seo("/lab");
 // (the same photo is the article's share image).
 const cardTag: Record<string, string> = {
   "renewal-checklist": "ต่ออายุ",
+  "named-driver-someone-else": "ผู้ขับขี่",
   "check-seller-licence": "ก่อนซื้อ",
   "claim-dispute-complaint": "การเคลม",
   "compulsory-lapsed": "พ.ร.บ.",
