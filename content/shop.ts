@@ -51,6 +51,8 @@ export const shopCopy = {
   quantity: "จำนวน",
   total: "รวม",
   shippingNote: "ยังไม่รวมค่าส่ง แอดมินแจ้งในแชต",
+  /** UNL#69: shown for a variant whose label says "ส่งฟรี". */
+  freeShippingNote: "ส่งฟรี",
   soldOut: "สินค้าหมด",
   /** UNL#68: next step under a sold-out variant; opens LINE with this question prefilled. */
   soldOutAsk: "ถามแอดมินทาง LINE ว่าของเข้าเมื่อไร",
@@ -66,13 +68,13 @@ export const shopCopy = {
   orderButton: "สั่งซื้อทาง LINE",
   backToShop: "กลับไปร้านค้า",
   /** Prefilled LINE order message. The first line lets admins filter shop chats; keep it unchanged. */
-  orderMessage: (o: { product: string; variant: string; qty: number; unit: string | null; total: string | null }) =>
+  orderMessage: (o: { product: string; variant: string; qty: number; unit: string | null; total: string | null; freeShipping: boolean }) =>
     [
       "สั่งซื้อสินค้า (จากเว็บไซต์)",
       `สินค้า: ${o.product}`,
       `แบบ: ${o.variant}`,
       `จำนวน: ${o.qty}`,
       o.unit && o.total ? `ราคาสินค้า: ${o.qty} × ${o.unit} = ${o.total} บาท` : "ราคาสินค้า: (แอดมินแจ้ง)",
-      "ค่าส่ง: (แอดมินแจ้ง)",
+      o.freeShipping ? "ค่าส่ง: ฟรี" : "ค่าส่ง: (แอดมินแจ้ง)",
     ].join("\n"),
 };

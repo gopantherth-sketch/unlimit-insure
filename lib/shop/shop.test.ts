@@ -69,6 +69,15 @@ describe("catalogue helpers", () => {
     ]);
   });
 
+  it("says shipping is free for a variant labelled ส่งฟรี", () => {
+    const v = { sku: "S-5", label: "ชุด 5 ชิ้น ส่งฟรี", priceSatang: 12500 };
+    const lines = orderMessage(catalog[0]!, v, 1).split("\n");
+    expect(lines[0]).toBe("สั่งซื้อสินค้า (จากเว็บไซต์)");
+    expect(lines.at(-1)).toBe("ค่าส่ง: ฟรี");
+    expect(lines).not.toContain("ค่าส่ง: (แอดมินแจ้ง)");
+    expect(lines).toContain("ราคาสินค้า: 1 × 125 = 125 บาท");
+  });
+
   it("leaves the price to the admin while it is not set", () => {
     const p: ShopProduct = { slug: "x", name: "x", summary: "", description: [], variants: [{ sku: "X-1", label: "x", priceSatang: null }] };
     expect(orderMessage(p, p.variants[0]!, 1)).toContain("ราคาสินค้า: (แอดมินแจ้ง)");

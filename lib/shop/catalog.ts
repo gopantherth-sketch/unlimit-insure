@@ -37,6 +37,11 @@ export function parseBaht(raw: string): number | null {
   return v > 0 ? v : null;
 }
 
+/** The owner marks a free-shipping variant by writing "ส่งฟรี" in its label (admin, UNL#69). */
+export function hasFreeShipping(variant: ShopVariant): boolean {
+  return variant.label.includes("ส่งฟรี");
+}
+
 /** Prefilled LINE text for one product line. Price parts are left to the admin when the price is not set. */
 export function orderMessage(product: ShopProduct, variant: ShopVariant, qty: number): string {
   const priced = variant.priceSatang !== null;
@@ -46,6 +51,7 @@ export function orderMessage(product: ShopProduct, variant: ShopVariant, qty: nu
     qty,
     unit: priced ? formatBaht(variant.priceSatang!) : null,
     total: priced ? formatBaht(variant.priceSatang! * qty) : null,
+    freeShipping: hasFreeShipping(variant),
   });
 }
 

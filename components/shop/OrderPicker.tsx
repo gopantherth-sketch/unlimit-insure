@@ -6,7 +6,7 @@ import { shopCopy, type ShopProduct } from "@/content/shop";
 import { track } from "@/lib/analytics/track";
 import { lineMessageUrl } from "@/lib/contact";
 import { cx } from "@/lib/cx";
-import { formatBaht, MAX_ORDER_QTY, orderMessage } from "@/lib/shop/catalog";
+import { formatBaht, hasFreeShipping, MAX_ORDER_QTY, orderMessage } from "@/lib/shop/catalog";
 
 /** Variant + quantity picker and the "order on LINE" button with the prefilled order. */
 export function OrderPicker({ product }: { product: ShopProduct }) {
@@ -75,7 +75,7 @@ export function OrderPicker({ product }: { product: ShopProduct }) {
             {total !== null ? `${formatBaht(total)} บาท` : shopCopy.priceMissing}
           </span>
         </p>
-        <p className="mt-1 text-sm text-navy-500">{shopCopy.shippingNote}</p>
+        <p className="mt-1 text-sm text-navy-500">{hasFreeShipping(variant) ? shopCopy.freeShippingNote : shopCopy.shippingNote}</p>
       </div>
 
       {isSoldOut ? (
