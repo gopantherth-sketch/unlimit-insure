@@ -6,6 +6,8 @@ import type { PhotoSlot } from "@/components/brand/Photo";
  * and run the script, or its link preview falls back to the site-wide og-image.jpg.
  */
 export const labPhotoSlot: Record<string, PhotoSlot> = {
+  // UNL#71: the owner's lifestyle photo until Nithi picks one for this article.
+  "no-claim-discount": "lifestyle",
   // UNL#62 draft: the owner's lifestyle photo until Nithi picks a photo for this article.
   "new-year-trip-check": "lifestyle",
   // UNL#71: the owner's lifestyle photo until Nithi picks one for this article.

@@ -16,6 +16,7 @@ export const metadata: Metadata = seo("/lab");
 // Category chip per article, as in the homepage ContentRow. Thumbnail photos: lib/lab-photos.ts
 // (the same photo is the article's share image).
 const cardTag: Record<string, string> = {
+  "no-claim-discount": "การเคลม",
   "renewal-checklist": "ต่ออายุ",
   "named-driver-someone-else": "ผู้ขับขี่",
   "check-seller-licence": "ก่อนซื้อ",
