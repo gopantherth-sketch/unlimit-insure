@@ -20,6 +20,7 @@ const cardTag: Record<string, string> = {
   "renewal-checklist": "ต่ออายุ",
   "named-driver-someone-else": "ผู้ขับขี่",
   "check-seller-licence": "ก่อนซื้อ",
+  "total-loss": "การเคลม",
   "loss-of-use": "การเคลม",
   "stolen-car": "รถหาย",
   "selling-car-insurance": "ขายรถ",

@@ -19,6 +19,7 @@ export const labPhotoSlot: Record<string, PhotoSlot> = {
   "claim-dispute-complaint": "articleWhoPays",
   "renewal-checklist": "articleSteering",
   // UNL#71: shares insurance-types' photo until Nithi supplies one for this article.
+  "total-loss": "hero",
   "loss-of-use": "articleTypes",
   // UNL#71: the owner's hero SUV photo (a parked car) until Nithi picks one for this article.
   "stolen-car": "hero",
