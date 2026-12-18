@@ -21,6 +21,7 @@ const cardTag: Record<string, string> = {
   "named-driver-someone-else": "ผู้ขับขี่",
   "check-seller-licence": "ก่อนซื้อ",
   "total-loss": "การเคลม",
+  "drink-driving": "การเคลม",
   "loss-of-use": "การเคลม",
   "stolen-car": "รถหาย",
   "selling-car-insurance": "ขายรถ",

@@ -20,6 +20,8 @@ export const labPhotoSlot: Record<string, PhotoSlot> = {
   "renewal-checklist": "articleSteering",
   // UNL#71: shares insurance-types' photo until Nithi supplies one for this article.
   "total-loss": "hero",
+  // UNL#71: the owner's lifestyle photo until Nithi picks one for this article.
+  "drink-driving": "lifestyle",
   "loss-of-use": "articleTypes",
   // UNL#71: the owner's hero SUV photo (a parked car) until Nithi picks one for this article.
   "stolen-car": "hero",

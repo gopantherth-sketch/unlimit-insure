@@ -1364,6 +1364,7 @@ const articles: LabArticle[] = [
 
 // Order on /lab and the homepage (UNL#55): the seasonal article, then the basics, then repairs, flood and EV.
 const order = [
+  "drink-driving",
   "total-loss",
   "no-claim-discount",
   "stolen-car",
