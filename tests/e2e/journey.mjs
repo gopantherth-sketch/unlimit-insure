@@ -28,6 +28,21 @@ const eventHref = await guide.getByRole("link", { name: /ถามเรื่�
 if (!eventHref || !decodeURIComponent(eventHref).includes("น้ำท่วม")) throw new Error("event missing from LINE message");
 step("event guide: no mock verdict; selected event in LINE message");
 
+// UNL#91: the form starts empty and says what is missing on tap.
+const car = p.locator("#quick-quote-panel");
+for (const name of ["ยี่ห้อรถ", "รุ่นรถ", "ปีรถ"]) if (await car.getByLabel(name, { exact: true }).inputValue()) throw new Error(`home form prefilled: ${name}`);
+await p.getByRole("button", { name: "ให้ที่ปรึกษาช่วยดู" }).click();
+if (!(await car.getByRole("alert").isVisible()) || /\/advisor/.test(p.url())) throw new Error("empty car form did not stop with a message");
+step("home car form starts empty and asks for the car");
+await p.getByRole("tab", { name: "ประกันรถ EV" }).click();
+for (const name of ["ยี่ห้อรถ", "รุ่นรถ", "ปีรถ"]) if (await car.getByLabel(name, { exact: true }).inputValue()) throw new Error(`EV form prefilled: ${name}`);
+await p.getByRole("button", { name: "ให้ที่ปรึกษาช่วยดู" }).click();
+if (!(await car.getByRole("alert").isVisible()) || /\/advisor/.test(p.url())) throw new Error("empty EV form did not stop with a message");
+step("home EV form starts empty too");
+await p.getByRole("tab", { name: "ประกันรถยนต์" }).click();
+await car.getByLabel("ยี่ห้อรถ", { exact: true }).selectOption("toyota");
+await car.getByLabel("รุ่นรถ", { exact: true }).selectOption("toyota-corolla-cross");
+await car.getByLabel("ปีรถ", { exact: true }).selectOption("2025");
 await p.getByLabel(/รุ่นย่อย/).first().fill("  1.8 Hybrid <b>Premium</b>  ");
 await p.getByRole("button", { name: "ให้ที่ปรึกษาช่วยดู" }).click();
 await p.waitForURL(/\/advisor/);

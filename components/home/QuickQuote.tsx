@@ -4,12 +4,11 @@ import { useRouter } from "next/navigation";
 import { ArrowRight, Bike, Car, CircleCheck, HeartPulse, Plane, Zap } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
-import { VehicleSelector, draftToSelection, type VehicleDraft } from "@/components/insurance/VehicleSelector";
+import { VehicleSelector, draftToSelection, emptyDraft, type VehicleDraft } from "@/components/insurance/VehicleSelector";
 import { buttonClass } from "@/components/ui/button";
 import { SHOW_PROTOTYPE_EXTRAS } from "@/lib/features";
 import { withJourney } from "@/lib/params";
 import type { VehicleCatalog } from "@/lib/types";
-import { defaultEvVehicle, defaultVehicle } from "@/lib/vehicle";
 import { cx } from "@/lib/cx";
 
 type Tab = "motor" | "ev" | "motorbike" | "travel" | "health";
@@ -26,12 +25,12 @@ const tabs: { id: Tab; label: string; icon: typeof Car; disabled?: boolean }[] =
 export function QuickQuote({ ctaLabel, catalog }: { ctaLabel: string; catalog: VehicleCatalog }) {
   const router = useRouter();
   const [tab, setTab] = useState<Tab>("motor");
-  const [draft, setDraft] = useState<VehicleDraft>({ ...defaultVehicle });
+  const [draft, setDraft] = useState<VehicleDraft>(emptyDraft);
   const [error, setError] = useState(false);
 
   const switchTab = (next: Tab) => {
     setTab(next);
-    setDraft({ ...(next === "ev" ? defaultEvVehicle : defaultVehicle) });
+    setDraft(emptyDraft);
     setError(false);
   };
 
