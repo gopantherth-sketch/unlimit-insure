@@ -3,7 +3,7 @@
 import { CalendarDays, CarFront, ChevronDown, Tag, type LucideIcon } from "lucide-react";
 import { useId, useMemo } from "react";
 import { vehicleForm } from "@/content/vehicle-form";
-import { TRIM_MAX } from "@/lib/params";
+import { CAR_MAX, TRIM_MAX } from "@/lib/params";
 import { modelsForBrand, yearsForModel } from "@/lib/vehicle";
 import type { VehicleCatalog, VehicleSelection } from "@/lib/types";
 import { cx } from "@/lib/cx";
@@ -14,12 +14,17 @@ export interface VehicleDraft {
   year: number | null;
   /** Optional sub-model / engine size (free text, X8). */
   trim?: string;
+  /** Set (even to "") while the customer types a car that is not in the lists. */
+  typed?: string;
 }
+
+/** Value of the "type it yourself" option. It is never stored in the draft. */
+const TYPE_IT = "__typed";
 
 export const emptyDraft: VehicleDraft = { brandId: "", modelId: "", year: null };
 
 export function draftToSelection(d: VehicleDraft): VehicleSelection | null {
-  return d.brandId && d.modelId && d.year ? { brandId: d.brandId, modelId: d.modelId, year: d.year } : null;
+  return d.typed === undefined && d.brandId && d.modelId && d.year ? { brandId: d.brandId, modelId: d.modelId, year: d.year } : null;
 }
 
 interface Props {
@@ -31,6 +36,8 @@ interface Props {
   evOnly?: boolean;
   /** Decorative icon tile inside each select (homepage quick quote). */
   withIcons?: boolean;
+  /** Offer "type it yourself" at the end of each list. */
+  allowTyped?: boolean;
   className?: string;
 }
 
@@ -76,7 +83,7 @@ function SelectField(props: {
   );
 }
 
-export function VehicleSelector({ catalog, value, onChange, layout = "row", evOnly = false, withIcons = false, className }: Props) {
+export function VehicleSelector({ catalog, value, onChange, layout = "row", evOnly = false, withIcons = false, allowTyped = false, className }: Props) {
   const id = useId();
   const brandOptions = useMemo(
     () => (evOnly ? catalog.brands.filter((b) => modelsForBrand(catalog, b.id).some((m) => m.powertrain === "EV")) : catalog.brands),
@@ -90,6 +97,40 @@ export function VehicleSelector({ catalog, value, onChange, layout = "row", evOn
   const model = modelOptions.find((m) => m.id === value.modelId);
   const yearOptions = useMemo(() => (model ? yearsForModel(model, new Date().getFullYear()) : []), [model]);
 
+  const words = vehicleForm.typed;
+  const typeIt = (label: string) => (allowTyped ? [{ value: TYPE_IT, label }] : []);
+  // Start the box with what is already chosen, so nothing has to be typed twice.
+  const startTyping = () => {
+    const brand = catalog.brands.find((b) => b.id === value.brandId);
+    const typed = [brand?.name, model?.name, value.trim?.trim()].filter(Boolean).join(" ");
+    onChange({ ...value, typed: typed ? `${typed} `.slice(0, CAR_MAX) : "" });
+  };
+
+  if (value.typed !== undefined) {
+    return (
+      <div className={cx("min-w-0", className)}>
+        <label htmlFor={`${id}-typed`} className="field-label">
+          {words.label}
+        </label>
+        <input
+          id={`${id}-typed`}
+          className="field-input"
+          type="text"
+          autoFocus
+          autoComplete="off"
+          enterKeyHint="done"
+          maxLength={CAR_MAX}
+          placeholder={words.placeholder}
+          value={value.typed}
+          onChange={(e) => onChange({ ...value, typed: e.target.value })}
+        />
+        <button type="button" className="mt-1 min-h-[44px] text-sm font-medium text-brand-700 underline" onClick={() => onChange({ ...value, typed: undefined })}>
+          {words.back}
+        </button>
+      </div>
+    );
+  }
+
   return (
     <div className={cx("flex gap-3", layout === "row" ? "flex-col sm:flex-row" : "flex-col", className)}>
       <SelectField
@@ -98,8 +139,8 @@ export function VehicleSelector({ catalog, value, onChange, layout = "row", evOn
         placeholder="เลือกยี่ห้อ"
         icon={withIcons ? Tag : undefined}
         value={value.brandId}
-        options={brandOptions.map((b) => ({ value: b.id, label: b.name }))}
-        onChange={(brandId) => onChange({ brandId, modelId: "", year: null })}
+        options={[...brandOptions.map((b) => ({ value: b.id, label: b.name })), ...typeIt(words.brandOption)]}
+        onChange={(brandId) => (brandId === TYPE_IT ? startTyping() : onChange({ brandId, modelId: "", year: null }))}
       />
       <SelectField
         id={`${id}-model`}
@@ -108,8 +149,8 @@ export function VehicleSelector({ catalog, value, onChange, layout = "row", evOn
         icon={withIcons ? CarFront : undefined}
         value={value.modelId}
         disabled={!value.brandId}
-        options={modelOptions.map((m) => ({ value: m.id, label: m.name }))}
-        onChange={(modelId) => onChange({ ...value, modelId, year: null, trim: "" })}
+        options={[...modelOptions.map((m) => ({ value: m.id, label: m.name })), ...typeIt(words.modelOption)]}
+        onChange={(modelId) => (modelId === TYPE_IT ? startTyping() : onChange({ ...value, modelId, year: null, trim: "" }))}
       />
       <SelectField
         id={`${id}-year`}
@@ -118,8 +159,8 @@ export function VehicleSelector({ catalog, value, onChange, layout = "row", evOn
         icon={withIcons ? CalendarDays : undefined}
         value={value.year ? String(value.year) : ""}
         disabled={!value.modelId}
-        options={yearOptions.map((y) => ({ value: String(y), label: String(y) }))}
-        onChange={(y) => onChange({ ...value, year: y ? Number(y) : null })}
+        options={[...yearOptions.map((y) => ({ value: String(y), label: String(y) })), ...typeIt(words.yearOption)]}
+        onChange={(y) => (y === TYPE_IT ? startTyping() : onChange({ ...value, year: y ? Number(y) : null }))}
       />
       {/* X8: optional free text, carried in the URL and the LINE message only. */}
       <div className="min-w-0 flex-1">

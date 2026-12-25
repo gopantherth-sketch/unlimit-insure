@@ -77,6 +77,8 @@ export const contact = {
       car?: string | null;
       ev?: boolean;
       year?: number | null;
+      /** A typed car that already names its year: no empty year line (UNL#94). */
+      yearInCar?: boolean;
       trim?: string | null;
       usage?: string;
       priorities?: string[];
@@ -86,7 +88,7 @@ export const contact = {
       [
         "ขอราคาประกันรถยนต์ (จากเว็บไซต์)",
         `รถ: ${q.car ?? ""}${q.car && q.ev ? " (EV)" : ""}`,
-        `ปีรถ: ${q.year ?? ""}`,
+        q.yearInCar ? null : `ปีรถ: ${q.year ?? ""}`,
         `รุ่นย่อย/เครื่องยนต์: ${q.trim ?? ""}`,
         q.usage ? `การใช้งาน: ${q.usage}` : null,
         q.priorities?.length ? `สิ่งที่สำคัญ: ${q.priorities.join(", ")}` : null,

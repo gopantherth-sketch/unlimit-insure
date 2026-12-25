@@ -7,7 +7,8 @@ import { useState } from "react";
 import { VehicleSelector, draftToSelection, emptyDraft, type VehicleDraft } from "@/components/insurance/VehicleSelector";
 import { buttonClass } from "@/components/ui/button";
 import { SHOW_PROTOTYPE_EXTRAS } from "@/lib/features";
-import { withJourney } from "@/lib/params";
+import { vehicleForm } from "@/content/vehicle-form";
+import { cleanCar, withJourney } from "@/lib/params";
 import type { VehicleCatalog } from "@/lib/types";
 import { cx } from "@/lib/cx";
 
@@ -37,12 +38,23 @@ export function QuickQuote({ ctaLabel, catalog }: { ctaLabel: string; catalog: V
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
     const vehicle = draftToSelection(draft);
-    if (!vehicle) {
+    const car = cleanCar(draft.typed);
+    if (!vehicle && !car) {
       setError(true);
       return;
     }
-    router.push(withJourney("/advisor", { vehicle, trim: draft.trim, from: "home" }));
+    router.push(withJourney("/advisor", { vehicle, trim: draft.trim, car, from: "home" }));
   };
+
+  // UNL#94: the "can't find your car" link takes along whatever is already chosen or typed.
+  const chosen = [
+    catalog.brands.find((b) => b.id === draft.brandId)?.name,
+    catalog.models.find((m) => m.id === draft.modelId)?.name,
+    draft.year,
+    draft.trim?.trim(),
+  ];
+  const known = cleanCar(draft.typed ?? chosen.filter(Boolean).join(" "));
+  const helpHref = known ? withJourney("/advisor", { car: known, from: "home" }) : "/advisor";
 
   return (
     <div className="overflow-hidden rounded-[20px] border border-navy-100 bg-white shadow-float">
@@ -87,6 +99,7 @@ export function QuickQuote({ ctaLabel, catalog }: { ctaLabel: string; catalog: V
             }}
             evOnly={tab === "ev"}
             withIcons
+            allowTyped
             className="flex-1 sm:gap-4"
           />
           <button type="submit" className={buttonClass("primary", "lg", "w-full rounded-xl text-[17px] lg:mt-[1.625rem] lg:h-12 lg:w-auto lg:min-w-[232px]")}>
@@ -96,7 +109,7 @@ export function QuickQuote({ ctaLabel, catalog }: { ctaLabel: string; catalog: V
         </div>
         {error && (
           <p role="alert" className="mt-3 text-sm font-medium text-danger-600">
-            กรุณาเลือกยี่ห้อ รุ่น และปีรถให้ครบ
+            {draft.typed === undefined ? "กรุณาเลือกยี่ห้อ รุ่น และปีรถให้ครบ" : vehicleForm.typed.error}
           </p>
         )}
         <div className="mt-4 flex flex-col gap-2 text-sm sm:flex-row sm:items-center sm:justify-between">
@@ -104,7 +117,7 @@ export function QuickQuote({ ctaLabel, catalog }: { ctaLabel: string; catalog: V
             <CircleCheck aria-hidden className="h-[18px] w-[18px] text-brand-600" />
             ฟรี ไม่ผูกมัด
           </p>
-          <Link href="/advisor" className="link-arrow">
+          <Link href={helpHref} className="link-arrow">
             ไม่เจอรุ่นรถของคุณ? ให้ที่ปรึกษาช่วยหา
             <ArrowRight aria-hidden className="h-4 w-4" />
           </Link>

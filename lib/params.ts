@@ -32,9 +32,31 @@ export const TRIM_MAX = 60;
  * server-side and never used for pricing or matching; it only travels in the URL and the LINE message.
  */
 export function cleanTrim(value: string | null | undefined): string | undefined {
+  return cleanText(value, TRIM_MAX);
+}
+
+function cleanText(value: string | null | undefined, max: number): string | undefined {
   if (!value) return undefined;
-  const text = value.replace(/[\u0000-\u001f\u007f-\u009f<>]/g, " ").replace(/\s+/g, " ").trim().slice(0, TRIM_MAX).trim();
+  const text = value.replace(/[\u0000-\u001f\u007f-\u009f<>]/g, " ").replace(/\s+/g, " ").trim().slice(0, max).trim();
   return text || undefined;
+}
+
+/** Longest car text a customer types when their car is not in the lists (UNL#94). */
+export const CAR_MAX = 80;
+
+/** The typed car, cleaned like the sub-model: it only travels in the URL and the LINE message. */
+export function cleanCar(value: string | null | undefined): string | undefined {
+  return cleanText(value, CAR_MAX);
+}
+
+export function parseCar(raw: RawParams): string | undefined {
+  return cleanCar(first(raw.car));
+}
+
+/** Whether typed car text already names its year (ค.ศ. or พ.ศ.), so the message need not ask again. */
+export function namesYear(text: string, now: Date = new Date()): boolean {
+  const next = now.getFullYear() + 1;
+  return (text.match(/(?<!\d|\d[.,])\d{4}(?!\d|[.,]\d|\s*(?:cc|ซีซี))/gi) ?? []).map(Number).some((n) => (n >= 1980 && n <= next) || (n >= 2523 && n <= next + 543));
 }
 
 export function parseTrim(raw: RawParams): string | undefined {
@@ -78,6 +100,8 @@ export interface JourneyState {
   vehicle?: VehicleSelection | null;
   /** Optional sub-model / engine size; see cleanTrim. */
   trim?: string;
+  /** Typed car, used only when there is no listed vehicle (UNL#94). */
+  car?: string;
   usage?: UsageId;
   priorities?: PriorityId[];
   plans?: string[];
@@ -93,6 +117,9 @@ export function buildQuery(state: JourneyState): string {
     sp.set("year", String(state.vehicle.year));
     const trim = cleanTrim(state.trim);
     if (trim) sp.set("trim", trim);
+  } else {
+    const car = cleanCar(state.car);
+    if (car) sp.set("car", car);
   }
   if (state.usage) sp.set("use", state.usage);
   if (state.priorities && state.priorities.length > 0) sp.set("p", state.priorities.join(","));

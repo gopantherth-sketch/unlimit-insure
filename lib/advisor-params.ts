@@ -1,7 +1,7 @@
 import type { AdvisorCar } from "@/components/insurance/AdvisorContact";
 import { contact } from "@/content/contact";
 import { SITE_URL } from "@/lib/site";
-import { parseFrom, parsePlanIds, parsePriorities, parseTrim, parseUsage, parseVehicle, withJourney, type RawParams } from "@/lib/params";
+import { parseCar, parseFrom, parsePlanIds, parsePriorities, parseTrim, parseUsage, parseVehicle, withJourney, type RawParams } from "@/lib/params";
 
 // /advisor URL handling (CLEAR row 42). Plain module: used by the prebuilt page (server) and AdvisorFromUrl (browser).
 
@@ -30,10 +30,17 @@ export function advisorPropsFromParams(raw: RawParams, cars: AdvisorCars, planNa
   const trim = parseTrim(raw);
   const from = parseFrom(raw);
   // A model page link carries a default year the customer did not pick, so leave the year blank for them.
-  const car: AdvisorCar | null = valid && known ? { name: known.name, ev: known.ev, year: from === "model" ? null : selection!.year, trim: trim ?? null } : null;
+  // UNL#94: a car that is not in the lists arrives as typed text. A valid listed car wins over it.
+  const typed = valid ? undefined : parseCar(raw);
+  const car: AdvisorCar | null =
+    valid && known
+      ? { name: known.name, ev: known.ev, year: from === "model" ? null : selection!.year, trim: trim ?? null }
+      : typed
+        ? { name: typed, ev: false, year: null, trim: null, typed: true }
+        : null;
   const fromText = from === "home" ? contact.messages.from.home : from === "model" && car ? contact.messages.from.model(car.name) : null;
   // UNL#93: the same page for the phone (QR code on computers). Rebuilt from the checked values, so ad-click ids and unknown keys stay out.
-  const phoneUrl = car ? `${SITE_URL}${withJourney("/advisor", { vehicle: selection, trim, usage: context.usage, priorities: context.priorities, plans: context.selectedPlanIds.filter((id) => id in planNames), from })}` : undefined;
+  const phoneUrl = car ? `${SITE_URL}${withJourney("/advisor", { vehicle: valid ? selection : null, car: typed, trim, usage: context.usage, priorities: context.priorities, plans: context.selectedPlanIds.filter((id) => id in planNames), from })}` : undefined;
   return { context, car, fromText, planNames, phoneUrl };
 }
 

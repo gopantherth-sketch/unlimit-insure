@@ -8,6 +8,16 @@ export const vehicleForm = {
     placeholder: "เช่น 1.8 Sport",
     hint: "ช่วยให้ที่ปรึกษาเช็กราคาได้ตรงรุ่นขึ้น",
   },
+  /** UNL#94: the car is not in the lists, so the customer types it. */
+  typed: {
+    brandOption: "ไม่พบยี่ห้อ พิมพ์เอง",
+    modelOption: "ไม่พบรุ่น พิมพ์เอง",
+    yearOption: "ไม่พบปี พิมพ์เอง",
+    label: "พิมพ์ยี่ห้อ รุ่น และปีรถ",
+    placeholder: "เช่น BMW 320d ปี 2018",
+    back: "กลับไปเลือกจากรายการ",
+    error: "กรุณาพิมพ์ยี่ห้อ รุ่น และปีรถ",
+  },
   /** Car text in summaries and LINE messages, e.g. "Toyota Corolla Cross 2022 · 1.8 Hybrid Premium". */
   withTrim: (car: string, trim?: string | null) => (trim ? `${car} · ${trim}` : car),
 };

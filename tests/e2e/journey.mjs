@@ -57,6 +57,40 @@ if (message.includes("ชั้น 1 ซ่อมศูนย์ Plus")) throw n
 if (await p.locator("main form").count()) throw new Error("advisor still has a form");
 step("car + sub-model → advisor LINE message (sanitised); no form or mock plan");
 
+// UNL#94: 2027 and 2015 pickups are choosable; a car that is not in the lists is typed and reaches LINE.
+const lineText = async () => decodeURIComponent((await p.getByRole("link", { name: /ส่งข้อมูลทาง LINE/ }).getAttribute("href"))?.split("?")[1] ?? "");
+const send = () => p.getByRole("button", { name: "ให้ที่ปรึกษาช่วยดู" }).click();
+const pick = (label, value) => car.getByLabel(label, { exact: true }).selectOption(value);
+const home = async () => { await p.goto(B + "/"); await p.waitForLoadState("networkidle"); };
+await home();
+await pick("ยี่ห้อรถ", "isuzu");
+await pick("รุ่นรถ", "isuzu-d-max");
+for (const y of ["2027", "2015"]) await pick("ปีรถ", y);
+await pick("ปีรถ", "__typed");
+const box = car.getByLabel("พิมพ์ยี่ห้อ รุ่น และปีรถ");
+if ((await box.inputValue()) !== "Isuzu D-Max ") throw new Error("typed box not prefilled: " + (await box.inputValue()));
+await car.getByRole("button", { name: "กลับไปเลือกจากรายการ" }).click();
+if ((await car.getByLabel("รุ่นรถ", { exact: true }).inputValue()) !== "isuzu-d-max") throw new Error("choice lost after going back");
+await pick("ยี่ห้อรถ", "__typed");
+await box.fill("   <> ");
+await send();
+if (!(await car.getByRole("alert").innerText()).includes("กรุณาพิมพ์") || /\/advisor/.test(p.url())) throw new Error("empty typed car was sent");
+await box.fill("BMW 320d ปี 2018");
+if (process.env.SHOT) await p.screenshot({ path: process.env.SHOT + "/typed-home.png" });
+await send();
+await p.waitForURL(/\/advisor\?car=/);
+await p.getByText("สิ่งที่คุณเลือกไว้").waitFor();
+const typed = await lineText();
+if (!typed.includes("รถ: BMW 320d ปี 2018\nรุ่นย่อย") || !typed.includes("(จากหน้า: หน้าแรก)")) throw new Error("typed car message: " + typed);
+step("car not in the lists is typed and reaches the LINE message");
+await home();
+await pick("ยี่ห้อรถ", "isuzu");
+await p.getByRole("link", { name: /ไม่เจอรุ่นรถของคุณ/ }).click();
+await p.waitForURL(/\/advisor\?car=Isuzu/);
+await p.getByText("สิ่งที่คุณเลือกไว้").waitFor();
+if (!(await lineText()).includes("รถ: Isuzu\nปีรถ: ")) throw new Error("help link message: " + (await lineText()));
+step("help link carries what was chosen");
+
 for (const path of ["/quote", "/quote/results", "/compare", "/plans/a-type1-dealer", "/buy/a-type1-dealer"]) {
   await checkAdvisor(path);
 }

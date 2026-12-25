@@ -12,6 +12,7 @@ import { usePublishLineMessage } from "@/lib/page-line-message";
 import { readJourney } from "@/lib/journey";
 import type { LeadContext } from "@/lib/leads";
 import { qrSvg } from "@/lib/payment/qr";
+import { namesYear } from "@/lib/params";
 import { priorityLabel, usageLabel } from "@/lib/priorities";
 
 /** The customer's car as shown on /advisor. Year is null when the customer did not pick one. */
@@ -20,6 +21,8 @@ export interface AdvisorCar {
   ev: boolean;
   year: number | null;
   trim: string | null;
+  /** The customer typed this car because it is not in the lists. */
+  typed?: boolean;
 }
 
 interface Props {
@@ -76,6 +79,7 @@ export function AdvisorContact({ context, car, fromText, planNames, phoneUrl, qu
     car: car?.name,
     ev: car?.ev,
     year: car?.year,
+    yearInCar: !!car?.typed && namesYear(car.name),
     trim: car?.trim,
     usage: context.usage ? usageLabel(context.usage) : undefined,
     priorities: context.priorities.map(priorityLabel),
@@ -140,7 +144,7 @@ export function AdvisorContact({ context, car, fromText, planNames, phoneUrl, qu
             {summary.map((s) => (
               <div key={s.label} className="py-3">
                 <dt className="text-xs font-medium text-navy-400">{s.label}</dt>
-                <dd className="mt-0.5 font-medium text-navy-800">{s.value}</dd>
+                <dd className="mt-0.5 font-medium text-navy-800 [overflow-wrap:anywhere]">{s.value}</dd>
               </div>
             ))}
           </dl>
