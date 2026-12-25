@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { labArticles } from "@/content/lab";
+import { allLabArticles } from "@/content/lab";
 import { LAB_SHARE_SIZE, labPhotoSlot, labShareImage } from "./lab-photos";
 
 /** Width and height from a baseline or progressive JPEG's SOF marker. */
@@ -18,7 +18,7 @@ function jpegSize(file: string): { width: number; height: number } {
 }
 
 describe("Lab share images (UNL#53)", () => {
-  it.each(labArticles.map((a) => a.slug))("%s has a photo and a 1200×630 share image", (slug) => {
+  it.each(allLabArticles.map((a) => a.slug))("%s has a photo and a 1200×630 share image", (slug) => {
     expect(labPhotoSlot[slug]).toBeDefined();
     const path = labShareImage(slug);
     expect(path).toBe(`/og/lab/${slug}.jpg`);
@@ -28,7 +28,7 @@ describe("Lab share images (UNL#53)", () => {
   });
 
   it("has no photo entry for an article that does not exist", () => {
-    const slugs = new Set(labArticles.map((a) => a.slug));
+    const slugs = new Set(allLabArticles.map((a) => a.slug));
     expect(Object.keys(labPhotoSlot).filter((s) => !slugs.has(s))).toEqual([]);
   });
 });

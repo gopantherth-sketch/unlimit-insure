@@ -1,8 +1,8 @@
 import qrcode from "qrcode-generator";
 
-/** Render text as a standalone SVG QR code (error correction M). */
-export function qrSvg(text: string, size = 240): string {
-  const qr = qrcode(0, "M");
+/** Render text as a standalone SVG QR code. Level L gives larger dots for long text shown on a screen. */
+export function qrSvg(text: string, size = 240, level: "L" | "M" = "M"): string {
+  const qr = qrcode(0, level);
   qr.addData(text);
   qr.make();
   const n = qr.getModuleCount();

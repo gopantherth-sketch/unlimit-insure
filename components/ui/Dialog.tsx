@@ -30,7 +30,7 @@ export function Dialog({ open, onClose, title, children }: Props) {
       onClick={(e) => {
         if (e.target === ref.current) onClose();
       }}
-      className="m-auto w-[calc(100%-2rem)] max-w-lg rounded-card bg-white p-0 text-navy-900 shadow-lift backdrop:bg-navy-900/40"
+      className="!m-auto w-[calc(100%-2rem)] max-w-lg rounded-card bg-white p-0 text-navy-900 shadow-lift backdrop:bg-navy-900/40"
     >
       <div className="flex items-start justify-between gap-4 border-b border-navy-100 px-5 py-4 sm:px-6">
         <h2 id={titleId} className="text-lg font-bold">

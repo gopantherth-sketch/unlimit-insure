@@ -51,6 +51,17 @@ export const contact = {
     ],
     qrCaption: "สแกนเพื่อแอด LINE",
   },
+  /** Panel shown on computers, where LINE's message links do not work (UNL#92). */
+  desktopPanel: {
+    title: "ส่งข้อความทาง LINE",
+    scan: "สแกนด้วยมือถือ",
+    qrLabel: "QR สำหรับเปิดต่อบนมือถือ",
+    orCopy: "หรือคัดลอกข้อความนี้ ไปส่งใน LINE ถึง",
+    copy: "คัดลอกข้อความ",
+    copied: "คัดลอกแล้ว",
+  },
+  /** Under the /advisor QR once a car is chosen: it opens the same car on the phone (UNL#93). */
+  advisorQr: { title: "สแกนด้วยมือถือ", body: "เปิดหน้านี้พร้อมข้อมูลรถ แล้วส่งทาง LINE" },
   /** Prefilled LINE messages. The customer sees and can edit them before sending. */
   messages: {
     general: "สวัสดี สนใจปรึกษาเรื่องประกันรถ",

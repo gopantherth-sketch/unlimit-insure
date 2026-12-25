@@ -1451,8 +1451,14 @@ const order = [
   "byd-ev-insurance",
 ];
 
-export const labArticles: LabArticle[] = order.map((slug) => {
+/** Written but not released: waiting for its own GO. Remove the slug (and set `published` to that day) to ship it. */
+const held = new Set(["no-driving-licence"]);
+
+/** Every written article, held ones included. For tests and the verify list only. */
+export const allLabArticles: LabArticle[] = order.map((slug) => {
   const a = articles.find((x) => x.slug === slug);
   if (!a) throw new Error(`content/lab.ts: no article ${slug}`);
   return a;
 });
+
+export const labArticles: LabArticle[] = allLabArticles.filter((a) => !held.has(a.slug));

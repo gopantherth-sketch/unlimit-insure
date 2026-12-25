@@ -1,6 +1,6 @@
 import { readFile } from "node:fs/promises";
 import { describe, expect, it } from "vitest";
-import { labArticles } from "@/content/lab";
+import { allLabArticles } from "@/content/lab";
 
 // UNL#72: the site never shows a "เผยแพร่" date that hasn't come yet.
 // Date an article the day it ships (Bangkok time), not the day it was planned for.
@@ -10,10 +10,10 @@ describe("Lab publish dates", () => {
   it("every article is in the display order", async () => {
     const source = await readFile("content/lab.ts", "utf8");
     const written = [...source.matchAll(/^    slug: "([^"]+)"/gm)].map((m) => m[1]);
-    expect(labArticles.map((a) => a.slug).sort()).toEqual(written.sort());
+    expect(allLabArticles.map((a) => a.slug).sort()).toEqual(written.sort());
   });
 
-  it.each(labArticles.map((a) => [a.slug, a.published]))("%s is not dated in the future", (_slug, published) => {
+  it.each(allLabArticles.map((a) => [a.slug, a.published]))("%s is not dated in the future", (_slug, published) => {
     expect(published <= todayBangkok).toBe(true);
   });
 });

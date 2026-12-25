@@ -4,8 +4,9 @@ import { useEffect, useId, useState } from "react";
 import { MessageCircle, Minus, Plus } from "lucide-react";
 import { shopCopy, type ShopProduct } from "@/content/shop";
 import { track } from "@/lib/analytics/track";
-import { lineMessageUrl } from "@/lib/contact";
+import { LineMessageLink } from "@/components/contact/LineMessageLink";
 import { cx } from "@/lib/cx";
+import { SITE_URL } from "@/lib/site";
 import { formatBaht, hasFreeShipping, MAX_ORDER_QTY, orderMessage } from "@/lib/shop/catalog";
 
 /** Variant + quantity picker and the "order on LINE" button with the prefilled order. */
@@ -24,9 +25,19 @@ export function OrderPicker({ product }: { product: ShopProduct }) {
       .catch(() => {});
   }, [product.slug]);
 
+  // UNL#92: the QR code on computers opens this page on the phone with the same option and quantity.
+  useEffect(() => {
+    const sp = new URLSearchParams(window.location.search);
+    const wanted = sp.get("sku");
+    if (wanted && product.variants.some((v) => v.sku === wanted)) setSku(wanted);
+    const n = Number(sp.get("qty"));
+    if (Number.isInteger(n) && n >= 1 && n <= MAX_ORDER_QTY) setQty(n);
+  }, [product]);
+
   const variant = product.variants.find((v) => v.sku === sku) ?? product.variants[0]!;
   const isSoldOut = soldOut.includes(variant.sku);
   const total = variant.priceSatang !== null ? variant.priceSatang * qty : null;
+  const phoneUrl = `${SITE_URL}/shop/${product.slug}?${new URLSearchParams({ sku: variant.sku, qty: String(qty) })}`;
   const setQ = (n: number) => setQty(Math.min(MAX_ORDER_QTY, Math.max(1, Number.isFinite(n) ? Math.round(n) : 1)));
 
   return (
@@ -82,30 +93,28 @@ export function OrderPicker({ product }: { product: ShopProduct }) {
         <div className="space-y-2">
           <p className="flex h-12 items-center justify-center rounded-xl bg-navy-50 font-semibold text-navy-500" role="status">{shopCopy.soldOut}</p>
           {/* UNL#68: a next step instead of a dead end. */}
-          <a
-            href={lineMessageUrl(shopCopy.soldOutMessage(product.name, variant.label))}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() => track("contact_line", "shop")}
+          <LineMessageLink
+            message={shopCopy.soldOutMessage(product.name, variant.label)}
+            phoneUrl={phoneUrl}
+            onTrack={() => track("contact_line", "shop")}
             className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-line-600 bg-white px-4 font-semibold text-line-700 hover:bg-line-50"
           >
             <MessageCircle aria-hidden className="h-5 w-5" />
             {shopCopy.soldOutAsk}
             <span className="sr-only"> (เปิดแอป LINE)</span>
-          </a>
+          </LineMessageLink>
         </div>
       ) : (
-        <a
-          href={lineMessageUrl(orderMessage(product, variant, qty))}
-          target="_blank"
-          rel="noopener noreferrer"
-          onClick={() => track("shop_order_clicked", product.slug)}
+        <LineMessageLink
+          message={orderMessage(product, variant, qty)}
+          phoneUrl={phoneUrl}
+          onTrack={() => track("shop_order_clicked", product.slug)}
           className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-line-600 px-6 font-semibold text-white hover:bg-line-700 active:bg-line-800 sm:h-14"
         >
           <MessageCircle aria-hidden className="h-5 w-5" />
           {shopCopy.orderButton}
           <span className="sr-only"> (เปิดแอป LINE)</span>
-        </a>
+        </LineMessageLink>
       )}
     </div>
   );

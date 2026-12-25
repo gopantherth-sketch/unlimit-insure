@@ -7,6 +7,8 @@ import { contact } from "@/content/contact";
 import { vehicleForm } from "@/content/vehicle-form";
 import { track } from "@/lib/analytics/track";
 import { lineAddUrl } from "@/lib/contact";
+import { cx } from "@/lib/cx";
+import { usePublishLineMessage } from "@/lib/page-line-message";
 import { readJourney } from "@/lib/journey";
 import type { LeadContext } from "@/lib/leads";
 import { qrSvg } from "@/lib/payment/qr";
@@ -26,8 +28,32 @@ interface Props {
   /** Page the customer came from, for the LINE message. */
   fromText: string | null;
   planNames: Record<string, string>;
+  /** This page with the customer's car, for the QR code. Absent until a car is chosen. */
+  phoneUrl?: string;
   /** The prebuilt placeholder on /advisor (row 42): no analytics, the real one counts the view. */
   quiet?: boolean;
+}
+
+const qrCard = "mt-6 hidden items-center gap-5 rounded-2xl border bg-line-50/60 p-4 lg:flex";
+
+function QrTile({ value, size }: { value: string; size: number }) {
+  return (
+    <span
+      aria-hidden
+      data-qr={value}
+      className="block shrink-0 rounded-xl bg-white p-1.5 shadow-card"
+      dangerouslySetInnerHTML={{ __html: qrSvg(value, size).replace('role="img"', 'aria-hidden="true"') }}
+    />
+  );
+}
+
+function QrText({ title, body }: { title: string; body: string }) {
+  return (
+    <span>
+      <span className="block font-semibold text-navy-900">{title}</span>
+      <span className="mt-0.5 block text-sm text-navy-500">{body}</span>
+    </span>
+  );
 }
 
 /**
@@ -35,7 +61,7 @@ interface Props {
  * go into a prefilled LINE message they can edit and send themselves. (The lead form is kept in
  * AdvisorHandoff.tsx for when the back office returns.)
  */
-export function AdvisorContact({ context, car, fromText, planNames, quiet }: Props) {
+export function AdvisorContact({ context, car, fromText, planNames, phoneUrl, quiet }: Props) {
   const id = useId();
   const planName = (pid: string) => planNames[pid] ?? pid;
   const [compared, setCompared] = useState<string[]>([]);
@@ -56,6 +82,7 @@ export function AdvisorContact({ context, car, fromText, planNames, quiet }: Pro
     plans: plans.map(planName),
     from: fromText,
   });
+  usePublishLineMessage(car ? message : null, phoneUrl);
   const vehicleText = car ? vehicleForm.withTrim([car.name, car.year].filter(Boolean).join(" "), car.trim) : null;
 
   const summary: { label: string; value: string }[] = [
@@ -79,29 +106,25 @@ export function AdvisorContact({ context, car, fromText, planNames, quiet }: Pro
           <span className="tabular font-semibold text-navy-800">{contact.phoneDisplay}</span>
         </p>
         <div className="mt-6 grid gap-3 sm:grid-cols-2">
-          <LineButton placement="advisor" message={message} label="ส่งข้อมูลทาง LINE" size="lg" className="w-full" />
+          <LineButton placement="advisor" message={message} phoneUrl={phoneUrl} label="ส่งข้อมูลทาง LINE" size="lg" className="w-full" />
           <CallButton placement="advisor" showNumber size="lg" className="w-full" />
         </div>
         <p className="mt-3 text-xs leading-relaxed text-navy-400">
           ปุ่ม LINE จะเปิดแชตพร้อมข้อความที่เตรียมไว้ให้ คุณแก้ไขได้ก่อนกดส่ง หน้านี้ไม่เก็บข้อมูลส่วนตัวของคุณ
         </p>
-        {/* Desktop: scan with the phone instead of opening LINE on the computer. */}
-        <a
-          href={lineAddUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mt-6 hidden items-center gap-5 rounded-2xl border border-line-100 bg-line-50/60 p-4 transition-colors hover:border-line-200 lg:flex"
-        >
-          <span
-            aria-hidden
-            className="block shrink-0 rounded-xl bg-white p-1.5 shadow-card"
-            dangerouslySetInnerHTML={{ __html: qrSvg(lineAddUrl, 104).replace('role="img"', 'aria-hidden="true"') }}
-          />
-          <span>
-            <span className="block font-semibold text-navy-900">{contact.quoteBand.qrCaption}</span>
-            <span className="mt-0.5 block text-sm text-navy-500">{contact.lineId}</span>
-          </span>
-        </a>
+        {/* Desktop: scan with the phone instead of opening LINE on the computer. With a car, the QR opens this page
+            on the phone, so it is not a link here (UNL#93). */}
+        {phoneUrl ? (
+          <div className={cx(qrCard, "border-line-100")}>
+            <QrTile value={phoneUrl} size={144} />
+            <QrText title={contact.advisorQr.title} body={contact.advisorQr.body} />
+          </div>
+        ) : (
+          <a href={lineAddUrl} target="_blank" rel="noopener noreferrer" className={cx(qrCard, "border-line-100 transition-colors hover:border-line-200")}>
+            <QrTile value={lineAddUrl} size={104} />
+            <QrText title={contact.quoteBand.qrCaption} body={contact.lineId} />
+          </a>
+        )}
       </section>
 
       {summary.length > 0 && (

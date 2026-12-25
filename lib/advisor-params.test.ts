@@ -44,6 +44,6 @@ describe("advisor URL handling in the browser (row 42)", () => {
       cases.push({ brand: m.brandId, model: m.id, year: String(m.yearTo), from: "home" });
       cases.push({ brand: m.brandId, model: m.id, year: String(m.yearFrom), from: "model", trim: "x" });
     }
-    for (const raw of cases) expect(advisorPropsFromParams(raw, cars, planNames)).toEqual(await oldServerProps(raw));
+    for (const raw of cases) expect(advisorPropsFromParams(raw, cars, planNames)).toMatchObject(await oldServerProps(raw));
   });
 });

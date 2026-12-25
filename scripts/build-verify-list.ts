@@ -6,7 +6,7 @@ import { faq } from "@/content/faq";
 import { glossary } from "@/content/glossary";
 import { homeCopy } from "@/content/home";
 import { purchaseCopy } from "@/content/purchase";
-import { labArticles } from "@/content/lab";
+import { allLabArticles } from "@/content/lab";
 import { privacyPolicy, termsOfUse } from "@/content/legal";
 import { scenarioCopy } from "@/content/scenarios";
 
@@ -26,7 +26,7 @@ const groups: Group[] = [
     source: "content/scenarios.ts",
     items: Object.entries(scenarioCopy).flatMap(([k, s]) => (s.verify ?? []).map((t) => ({ where: `${k} (${s.label})`, text: t }))),
   },
-  { title: "Insurance Lab", source: "content/lab.ts", items: labArticles.flatMap((a) => (a.verify ?? []).map((t) => ({ where: a.slug, text: t }))) },
+  { title: "Insurance Lab", source: "content/lab.ts", items: allLabArticles.flatMap((a) => (a.verify ?? []).map((t) => ({ where: a.slug, text: t }))) },
   { title: "FAQ", source: "content/faq.ts", items: faq.flatMap((f) => (f.verify ?? []).map((t) => ({ where: f.question, text: t }))) },
   {
     title: "Claims guidance",

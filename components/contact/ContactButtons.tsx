@@ -4,7 +4,9 @@ import { MessageCircle, Phone } from "lucide-react";
 import { contact } from "@/content/contact";
 import type { ContactPlacement } from "@/lib/analytics/events";
 import { track } from "@/lib/analytics/track";
-import { lineAddUrl, lineMessageUrl, telHref } from "@/lib/contact";
+import { LineMessageLink } from "@/components/contact/LineMessageLink";
+import { lineAddUrl, telHref } from "@/lib/contact";
+import { usePageLineMessage } from "@/lib/page-line-message";
 import { cx } from "@/lib/cx";
 
 type Size = "sm" | "md" | "lg";
@@ -19,36 +21,51 @@ const sizes: Record<Size, string> = {
 const base =
   "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl font-semibold transition-[color,background-color,border-color,box-shadow,transform] duration-150 active:translate-y-px";
 
+/** Buttons around the page content: they carry the car chosen on /advisor (UNL#93). */
+const AROUND_PAGE: ContactPlacement[] = ["header", "mobile_bar", "footer"];
+
 /** LINE green button. With `message`, opens a chat with that text prefilled; otherwise the add-friend screen. */
 export function LineButton({
   placement,
   message,
+  phoneUrl,
   label = contact.labels.line,
   size = "md",
   className,
 }: {
   placement: ContactPlacement;
   message?: string;
+  phoneUrl?: string;
   label?: string;
   size?: Size;
   className?: string;
 }) {
-  return (
-    <a
-      href={message ? lineMessageUrl(message) : lineAddUrl}
-      target="_blank"
-      rel="noopener noreferrer"
-      onClick={() => track("contact_line", placement)}
-      className={cx(
-        base,
-        sizes[size],
-        "bg-line-600 text-white shadow-[0_2px_4px_rgba(11,19,48,0.06),0_14px_28px_-14px_rgba(6,128,59,0.55)] hover:bg-line-700 active:bg-line-800 focus-visible:ring-line-600",
-        className,
-      )}
-    >
+  const page = usePageLineMessage();
+  const handoff = page && AROUND_PAGE.includes(placement) ? page : message ? { message, phoneUrl } : null;
+  const onTrack = () => track("contact_line", placement);
+  const classes = cx(
+    base,
+    sizes[size],
+    "bg-line-600 text-white shadow-[0_2px_4px_rgba(11,19,48,0.06),0_14px_28px_-14px_rgba(6,128,59,0.55)] hover:bg-line-700 active:bg-line-800 focus-visible:ring-line-600",
+    className,
+  );
+  const content = (
+    <>
       <MessageCircle aria-hidden className="h-5 w-5" />
       {label}
       <span className="sr-only"> (เปิดแอป LINE)</span>
+    </>
+  );
+  if (handoff) {
+    return (
+      <LineMessageLink {...handoff} onTrack={onTrack} className={classes}>
+        {content}
+      </LineMessageLink>
+    );
+  }
+  return (
+    <a href={lineAddUrl} target="_blank" rel="noopener noreferrer" onClick={onTrack} className={classes}>
+      {content}
     </a>
   );
 }
