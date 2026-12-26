@@ -27,6 +27,11 @@ describe("Lab share images (UNL#53)", () => {
     expect(jpegSize(file)).toEqual(LAB_SHARE_SIZE);
   });
 
+  it("gives every article its own photo (UNL#105)", () => {
+    const slots = Object.values(labPhotoSlot);
+    expect(slots.filter((slot, i) => slots.indexOf(slot) !== i)).toEqual([]);
+  });
+
   it("has no photo entry for an article that does not exist", () => {
     const slugs = new Set(allLabArticles.map((a) => a.slug));
     expect(Object.keys(labPhotoSlot).filter((s) => !slugs.has(s))).toEqual([]);

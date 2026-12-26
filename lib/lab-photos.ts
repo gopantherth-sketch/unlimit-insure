@@ -6,31 +6,22 @@ import type { PhotoSlot } from "@/components/brand/Photo";
  * and run the script, or its link preview falls back to the site-wide og-image.jpg.
  */
 export const labPhotoSlot: Record<string, PhotoSlot> = {
-  // UNL#71: the owner's lifestyle photo until Nithi picks one for this article.
-  "no-claim-discount": "lifestyle",
+  "no-claim-discount": "coverNoClaimDiscount",
   // UNL#62 draft: the owner's lifestyle photo until Nithi picks a photo for this article.
   "new-year-trip-check": "lifestyle",
-  // UNL#71: the owner's lifestyle photo until Nithi picks one for this article.
-  "storm-falling-tree": "lifestyle",
-  // UNL#71: the owner's hero SUV photo (no other article uses it) until Nithi picks one.
-  "compulsory-what-it-covers": "hero",
-  // UNL#71: no unused owner photo left; shares insurance-types' photo until Nithi supplies one.
-  "compulsory-lapsed": "articleTypes",
-  "claim-dispute-complaint": "articleWhoPays",
-  "renewal-checklist": "articleSteering",
-  // UNL#71: shares insurance-types' photo until Nithi supplies one for this article.
-  "total-loss": "hero",
-  // UNL#71: the owner's lifestyle photo until Nithi picks one for this article.
-  "drink-driving": "lifestyle",
-  // UNL#71: the owner's hero SUV photo until Nithi picks one for this article.
-  "no-driving-licence": "hero",
-  "loss-of-use": "articleTypes",
-  // UNL#71: the owner's hero SUV photo (a parked car) until Nithi picks one for this article.
-  "stolen-car": "hero",
-  // UNL#71: the owner's hero SUV photo until Nithi picks one for this article.
-  "selling-car-insurance": "hero",
-  "named-driver-someone-else": "articleSteering",
-  "check-seller-licence": "articleWhoPays",
+  "storm-falling-tree": "coverStormFallingTree",
+  "compulsory-what-it-covers": "coverCompulsoryWhatItCovers",
+  "compulsory-lapsed": "coverCompulsoryLapsed",
+  "claim-dispute-complaint": "coverClaimDisputeComplaint",
+  "renewal-checklist": "coverRenewalChecklist",
+  "total-loss": "coverTotalLoss",
+  "drink-driving": "coverDrinkDriving",
+  "no-driving-licence": "coverNoDrivingLicence",
+  "loss-of-use": "coverLossOfUse",
+  "stolen-car": "coverStolenCar",
+  "selling-car-insurance": "coverSellingCarInsurance",
+  "named-driver-someone-else": "coverNamedDriverSomeoneElse",
+  "check-seller-licence": "coverCheckSellerLicence",
   "type1-vs-2plus": "articleSteering",
   "dealer-vs-garage": "articleRepair",
   "what-is-excess": "articleExcess",

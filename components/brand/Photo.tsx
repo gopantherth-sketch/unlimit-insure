@@ -84,6 +84,21 @@ export const photos = {
     height: 640,
     alt: "",
   },
+  // UNL#105: one cover per Lab article (made with Gemini, 2026-12-26; car badges retouched out).
+  coverNoClaimDiscount: { src: "/images/cover-no-claim-discount.webp", width: 960, height: 640, alt: "" },
+  coverStormFallingTree: { src: "/images/cover-storm-falling-tree.webp", width: 960, height: 640, alt: "" },
+  coverDrinkDriving: { src: "/images/cover-drink-driving.webp", width: 960, height: 640, alt: "" },
+  coverCompulsoryWhatItCovers: { src: "/images/cover-compulsory-what-it-covers.webp", width: 960, height: 640, alt: "" },
+  coverTotalLoss: { src: "/images/cover-total-loss.webp", width: 960, height: 640, alt: "" },
+  coverNoDrivingLicence: { src: "/images/cover-no-driving-licence.webp", width: 960, height: 640, alt: "" },
+  coverStolenCar: { src: "/images/cover-stolen-car.webp", width: 960, height: 640, alt: "" },
+  coverSellingCarInsurance: { src: "/images/cover-selling-car-insurance.webp", width: 960, height: 640, alt: "" },
+  coverCompulsoryLapsed: { src: "/images/cover-compulsory-lapsed.webp", width: 960, height: 640, alt: "" },
+  coverLossOfUse: { src: "/images/cover-loss-of-use.webp", width: 960, height: 640, alt: "" },
+  coverRenewalChecklist: { src: "/images/cover-renewal-checklist.webp", width: 960, height: 640, alt: "" },
+  coverNamedDriverSomeoneElse: { src: "/images/cover-named-driver-someone-else.webp", width: 960, height: 640, alt: "" },
+  coverClaimDisputeComplaint: { src: "/images/cover-claim-dispute-complaint.webp", width: 960, height: 640, alt: "" },
+  coverCheckSellerLicence: { src: "/images/cover-check-seller-licence.webp", width: 960, height: 640, alt: "" },
 } as const;
 
 export type PhotoSlot = keyof typeof photos;
